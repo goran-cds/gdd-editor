@@ -17,7 +17,8 @@
 	import { SECTION_BLURBS } from '#lib/model/sections.ts';
 	import type { Section } from '#lib/model/types.ts';
 	import { projectStore as ps } from '#lib/stores/project.svelte.ts';
-	import PopupMenu, { type MenuItem } from '../ui/PopupMenu.svelte';
+	import PopupMenu from '../ui/PopupMenu.svelte';
+	import type { MenuItem } from '../ui/menu.ts';
 	import SectionIcon from './SectionIcon.svelte';
 
 	let { activeBoardId }: { activeBoardId: string | null } = $props();
@@ -69,24 +70,24 @@
 				label: 'Move up',
 				icon: ArrowUp,
 				disabled: index === 0,
-				onselect: () => ps.moveSection(s.id, index - 1)
+				onselect: () => void ps.moveSection(s.id, index - 1)
 			},
 			{
 				label: 'Move down',
 				icon: ArrowDown,
 				disabled: index === list.length - 1,
-				onselect: () => ps.moveSection(s.id, index + 1)
+				onselect: () => void ps.moveSection(s.id, index + 1)
 			},
 			s.hidden
 				? {
 						label: 'Show section',
 						icon: Eye,
-						onselect: () => ps.updateSection(s.id, { hidden: false })
+						onselect: () => void ps.updateSection(s.id, { hidden: false })
 					}
 				: {
 						label: 'Hide section',
 						icon: EyeOff,
-						onselect: () => ps.updateSection(s.id, { hidden: true })
+						onselect: () => void ps.updateSection(s.id, { hidden: true })
 					}
 		];
 		if (s.kind === 'custom')
@@ -95,7 +96,7 @@
 				icon: Trash2,
 				danger: true,
 				separator: true,
-				onselect: () => deleteSection(s)
+				onselect: () => void deleteSection(s)
 			});
 		const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
 		menu =

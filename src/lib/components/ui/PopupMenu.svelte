@@ -1,28 +1,18 @@
-<script lang="ts" module>
-	import type { Component } from 'svelte';
-
-	export interface MenuItem {
-		label: string;
-		icon?: Component<{ size?: number }>;
-		shortcut?: string;
-		danger?: boolean;
-		disabled?: boolean;
-		/** Visual separator above this item. */
-		separator?: boolean;
-		onselect: () => void;
-	}
-</script>
-
 <script lang="ts">
+	import type { Snippet } from 'svelte';
+	import type { MenuItem } from './menu.ts';
+
 	interface Props {
 		/** Viewport coordinates of the top-left corner (adjusted to stay on screen). */
 		x: number;
 		y: number;
 		items: MenuItem[];
 		onclose: () => void;
+		/** Optional content above the items (e.g. a colour picker row). */
+		header?: Snippet<[close: () => void]>;
 	}
 
-	let { x, y, items, onclose }: Props = $props();
+	let { x, y, items, onclose, header }: Props = $props();
 
 	let el: HTMLDivElement | undefined = $state();
 	let pos = $state({ left: 0, top: 0 });
@@ -69,6 +59,7 @@
 	onkeydown={onKeydown}
 	oncontextmenu={(e) => e.preventDefault()}
 >
+	{#if header}{@render header(onclose)}{/if}
 	{#each items as item (item.label)}
 		{#if item.separator}<hr />{/if}
 		<button

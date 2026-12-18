@@ -7,7 +7,8 @@
 	import { assetUrl } from '#lib/api.ts';
 	import type { ProjectSummary } from '#lib/model/types.ts';
 	import { hueFrom, timeAgo } from '#lib/util/time.ts';
-	import PopupMenu, { type MenuItem } from '../ui/PopupMenu.svelte';
+	import PopupMenu from '../ui/PopupMenu.svelte';
+	import type { MenuItem } from '../ui/menu.ts';
 
 	interface Props {
 		project: ProjectSummary;

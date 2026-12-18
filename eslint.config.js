@@ -41,7 +41,10 @@ export default defineConfig(
 		// 'svelte/button-has-type': 'error'
 		rules: {
 			// The app is always served at "/" (no base path), so links don't need resolve().
-			'svelte/no-navigation-without-resolve': 'off'
+			'svelte/no-navigation-without-resolve': 'off',
+			// Reactive collections are declared explicitly with $state; local Maps/Sets in
+			// helpers are intentionally plain.
+			'svelte/prefer-svelte-reactivity': 'off'
 		}
 	}
 );
