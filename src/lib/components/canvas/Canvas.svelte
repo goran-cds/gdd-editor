@@ -56,6 +56,14 @@
 	const savedViewport = boardStore.loadViewport();
 	const initialViewport: Viewport = savedViewport ?? { x: 80, y: 60, zoom: 1 };
 
+	/** First visit to a board: fit its cards once the side panel has taken its space. */
+	function fitOnFirstVisit() {
+		if (savedViewport || !boardStore.doc.cards.length) return;
+		requestAnimationFrame(() =>
+			requestAnimationFrame(() => void flow.fitView({ padding: '48px', maxZoom: 1 }))
+		);
+	}
+
 	/* --------------------------------------------- store → Svelte Flow sync ---- */
 
 	// Rebuild nodes only when card geometry changes (not on text edits). Unchanged nodes keep
@@ -207,7 +215,7 @@
 					label: 'Fit to screen',
 					icon: Maximize,
 					shortcut: 'Shift+1',
-					onselect: () => void flow.fitView({ padding: 0.15, duration: 200 })
+					onselect: () => void flow.fitView({ padding: '48px', duration: 200 })
 				}
 			]
 		};
@@ -447,7 +455,7 @@
 		} else if (e.key === '?') {
 			editorUi.shortcutsOpen = true;
 		} else if (e.shiftKey && e.code === 'Digit1') {
-			void flow.fitView({ padding: 0.15, duration: 200 });
+			void flow.fitView({ padding: '48px', duration: 200 });
 		} else return;
 		e.preventDefault();
 	}
@@ -514,8 +522,7 @@
 		bind:edges
 		{nodeTypes}
 		{initialViewport}
-		fitView={!savedViewport && boardStore.doc.cards.length > 0}
-		fitViewOptions={{ padding: 0.2, maxZoom: 1 }}
+		oninit={fitOnFirstVisit}
 		forceColorMode={theme.resolved}
 		minZoom={0.1}
 		maxZoom={2.5}
