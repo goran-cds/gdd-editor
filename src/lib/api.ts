@@ -21,8 +21,7 @@ export class ApiError extends Error {
 
 async function request<T>(method: string, url: string, payload?: unknown): Promise<T> {
 	const init: RequestInit = { method };
-	if (payload instanceof FormData) init.body = payload;
-	else if (payload !== undefined) {
+	if (payload !== undefined) {
 		init.body = JSON.stringify(payload);
 		init.headers = { 'content-type': 'application/json' };
 	}
@@ -74,10 +73,25 @@ export const api = {
 		request<{ deleted: string[] }>('DELETE', `${p(slug)}/boards/${encodeURIComponent(boardId)}`),
 
 	listAssets: (slug: string) => request<string[]>('GET', `${p(slug)}/assets`),
-	uploadAsset: (slug: string, file: Blob, name = (file as File).name ?? 'file') => {
-		const form = new FormData();
-		form.append('file', file, name);
-		return request<{ src: string; kind: 'image' | 'audio' }>('POST', `${p(slug)}/assets`, form);
+	uploadAsset: async (slug: string, file: Blob, name = (file as File).name || 'file') => {
+		let res: Response;
+		try {
+			res = await fetch(`${p(slug)}/assets?name=${encodeURIComponent(name)}`, {
+				method: 'POST',
+				headers: { 'content-type': file.type || 'application/octet-stream' },
+				body: file
+			});
+		} catch {
+			throw new ApiError(0, 'Cannot reach the local server. Is it still running?');
+		}
+		const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+		if (!res.ok)
+			throw new ApiError(
+				res.status,
+				typeof data.error === 'string' ? data.error : `Upload failed (${res.status})`,
+				data
+			);
+		return data as { src: string; kind: 'image' | 'audio' };
 	}
 };
 

@@ -118,6 +118,12 @@
 		border-color: var(--accent);
 		box-shadow: none;
 	}
+	.card.t-image {
+		padding: 0;
+	}
+	.card.t-image .tag {
+		z-index: 1;
+	}
 	.card.t-heading .tag {
 		width: 4px;
 	}

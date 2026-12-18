@@ -175,7 +175,7 @@
 	}
 	input {
 		width: 100%;
-		min-width: 60px;
+		min-width: 104px;
 		height: 28px;
 		padding: 0 6px;
 		border: 0;

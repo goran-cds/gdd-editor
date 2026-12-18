@@ -76,7 +76,7 @@
 					<X size={13} />
 				</button>
 			{:else}
-				<span class="text static">{item.text || placeholder}</span>
+				<span class="text static" class:placeholder={!item.text}>{item.text || placeholder}</span>
 			{/if}
 		</li>
 	{/each}
@@ -129,6 +129,10 @@
 		outline: none;
 		border-color: var(--accent);
 		background: var(--surface);
+	}
+	.text.placeholder {
+		color: var(--text-faint);
+		text-decoration: none !important;
 	}
 	li.done .text {
 		color: var(--text-faint);

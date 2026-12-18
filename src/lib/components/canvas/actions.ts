@@ -7,7 +7,15 @@ import { projectStore } from '#lib/stores/project.svelte.ts';
 import { toasts } from '#lib/stores/toasts.svelte.ts';
 
 /** Types that open straight into editing when created. */
-const EDIT_ON_CREATE: CardType[] = ['note', 'heading', 'link', 'checklist', 'table', 'column'];
+const EDIT_ON_CREATE: CardType[] = [
+	'note',
+	'heading',
+	'link',
+	'checklist',
+	'table',
+	'swatch',
+	'column'
+];
 
 /**
  * Add a card of `type` with its top-left at (x, y) in flow coordinates.
@@ -38,7 +46,7 @@ export function createCardCentered(type: CardType, cx: number, cy: number) {
 	return createCardAt(type, cx - w / 2, cy - h / 2);
 }
 
-function pickFiles(accept: string, multiple: boolean): Promise<File[]> {
+export function pickFiles(accept: string, multiple: boolean): Promise<File[]> {
 	return new Promise((resolve) => {
 		const input = document.createElement('input');
 		input.type = 'file';
