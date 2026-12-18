@@ -1,0 +1,27 @@
+{
+	"schemaVersion": 1,
+	"id": "art-audio",
+	"title": "Art & audio",
+	"sectionId": "art-audio",
+	"parentBoardId": null,
+	"revision": 5,
+	"viewport": {
+		"x": 0,
+		"y": 0,
+		"zoom": 1
+	},
+	"fields": {
+		"references": {
+			"type": "list",
+			"items": [
+				""
+			]
+		}
+	},
+	"cards": [],
+	"edges": [],
+	"outline": {
+		"order": [],
+		"excluded": []
+	}
+}

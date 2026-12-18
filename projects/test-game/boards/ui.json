@@ -1,0 +1,165 @@
+{
+	"schemaVersion": 1,
+	"id": "ui",
+	"title": "UI",
+	"sectionId": "ui",
+	"parentBoardId": null,
+	"revision": 85,
+	"viewport": {
+		"x": 0,
+		"y": 0,
+		"zoom": 1
+	},
+	"fields": {
+		"menus": {
+			"type": "list",
+			"items": []
+		}
+	},
+	"cards": [
+		{
+			"id": "c_ttvaokxkat",
+			"type": "swatch",
+			"x": 205,
+			"y": 87,
+			"w": 280,
+			"h": 110,
+			"z": 1,
+			"color": "none",
+			"columnId": "c_c7m6jm3bzr",
+			"data": {
+				"title": "Menu Colors",
+				"colors": [
+					{
+						"hex": "#f3f3f3"
+					},
+					{
+						"hex": "#222222"
+					},
+					{
+						"hex": "#f29999"
+					}
+				]
+			},
+			"columnIndex": 0
+		},
+		{
+			"id": "c_1ncw1yh5hb",
+			"type": "swatch",
+			"x": 656,
+			"y": 98,
+			"w": 280,
+			"h": 110,
+			"z": 2,
+			"color": "none",
+			"columnId": "c_c7m6jm3bzr",
+			"data": {
+				"title": "In Game Colors",
+				"colors": [
+					{
+						"hex": "#3b6df0"
+					},
+					{
+						"hex": "#f9f9f9"
+					},
+					{
+						"hex": "#2f9e5c"
+					}
+				]
+			},
+			"columnIndex": 1
+		},
+		{
+			"id": "c_c7m6jm3bzr",
+			"type": "column",
+			"x": 102,
+			"y": -15,
+			"w": 444,
+			"h": 360,
+			"z": 3,
+			"color": "yellow",
+			"columnId": null,
+			"data": {
+				"title": "Colors"
+			}
+		},
+		{
+			"id": "c_9yr7wf8cbb",
+			"type": "note",
+			"x": 648,
+			"y": 76,
+			"w": 260,
+			"h": 41,
+			"z": 4,
+			"color": "blue",
+			"columnId": null,
+			"data": {
+				"doc": {
+					"type": "doc",
+					"content": [
+						{
+							"type": "paragraph",
+							"content": [
+								{
+									"type": "text",
+									"text": "test"
+								}
+							]
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "c_zq5ant1gt5",
+			"type": "heading",
+			"x": 586,
+			"y": 213,
+			"w": 360,
+			"h": 39,
+			"z": 5,
+			"color": "orange",
+			"columnId": null,
+			"data": {
+				"text": "Test heading",
+				"level": 1
+			}
+		},
+		{
+			"id": "c_pq23n2arb7",
+			"type": "checklist",
+			"x": 142,
+			"y": 309,
+			"w": 260,
+			"h": 125,
+			"z": 6,
+			"color": "red",
+			"columnId": null,
+			"data": {
+				"title": "Checklist",
+				"items": [
+					{
+						"id": "i_b0ts190l",
+						"text": "test 1",
+						"done": true
+					},
+					{
+						"id": "i_olrftls6",
+						"text": "test 2",
+						"done": false
+					},
+					{
+						"id": "i_ey9do28r",
+						"text": "test 3",
+						"done": false
+					}
+				]
+			}
+		}
+	],
+	"edges": [],
+	"outline": {
+		"order": [],
+		"excluded": []
+	}
+}

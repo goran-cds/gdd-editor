@@ -1,0 +1,20 @@
+{
+	"schemaVersion": 1,
+	"id": "world",
+	"title": "World & levels",
+	"sectionId": "world",
+	"parentBoardId": null,
+	"revision": 0,
+	"viewport": {
+		"x": 0,
+		"y": 0,
+		"zoom": 1
+	},
+	"fields": {},
+	"cards": [],
+	"edges": [],
+	"outline": {
+		"order": [],
+		"excluded": []
+	}
+}

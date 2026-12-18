@@ -144,10 +144,9 @@
 	.bar {
 		display: flex;
 		align-items: center;
-		gap: 8px;
+		gap: 6px;
 		padding: 8px 10px;
 		border-bottom: 1px solid var(--border);
-		flex-wrap: wrap;
 	}
 	.seg {
 		display: inline-flex;
@@ -156,7 +155,8 @@
 		background: var(--surface-2);
 	}
 	.seg button {
-		padding: 3px 9px;
+		padding: 3px 7px;
+		white-space: nowrap;
 		border: 0;
 		border-radius: var(--radius-sm);
 		background: none;
