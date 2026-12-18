@@ -1,11 +1,8 @@
 # GDD Editor
 
-A local, visual, Milanote-style editor for **game design documents**. Each game is a project with
+A local, visual editor for **game design documents**. Each game is a project with
 boards for Overview, Core loop, Mechanics, Controls, World & levels, Characters, Art & audio, UI and
 Scope & plan. Everything is stored as plain files in `projects/` and exports to clean Markdown.
-
-Implementation plan and design decisions:
-[`.claude/plans/gdd-editor-implementation-plan.md`](.claude/plans/gdd-editor-implementation-plan.md).
 
 ## Requirements
 
