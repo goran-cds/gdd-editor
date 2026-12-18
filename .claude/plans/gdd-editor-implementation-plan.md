@@ -5,7 +5,8 @@ inside a project, each GDD section is a freeform canvas board with cards, struct
 sub-boards and arrows. Everything is stored as plain files in this repo and exports to clean
 Markdown (one big `GDD.md` or one file per section).
 
-_Plan date: 2026-12-18 · Status: approved decisions from interview, not started._
+_Plan date: 2026-12-18 · Status: **implemented** (phases 0–9 done, 2026-12-18). See §13 for where the
+build deviated from this plan._
 
 ---
 
@@ -483,3 +484,24 @@ Each phase ends with a working app, passing `npm run check` + `npm test`, and a 
 
 Snapshots / version history · genre templates · Markdown import · YAML front matter · touch / Steam Deck screen
 optimisation · PNG board snapshot in export · link preview metadata fetch · sketch/drawing card · desktop wrapper (Tauri).
+
+## 13. Implementation notes (deviations from the plan)
+
+Recorded at completion, 2026-12-18.
+
+| Planned                                            | Built                                                                                                | Why                                                                                                                                                                                         |
+| -------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@xyflow/svelte` 1.x                               | **2.1**                                                                                              | Current release at scaffold time; same bindable-nodes model plus a changeset API. `colorMode` is now `forceColorMode`.                                                                      |
+| SvelteKit 2 / `$lib`                               | **SvelteKit 3.5**, `#lib/*` alias with explicit `.ts` imports                                        | What `sv create` generates now.                                                                                                                                                             |
+| Viewport stored in board JSON                      | **localStorage per board**                                                                           | Panning would otherwise rewrite board files and create git noise. `viewport` stays in the schema but is unused.                                                                             |
+| Separate Outline/Preview panels + Brief panel      | **One resizable right dock with tabs** (Brief · Outline · Preview)                                   | Less clutter; same shortcuts.                                                                                                                                                               |
+| Column as Svelte Flow parent node                  | **Own pure layout** (`model/columns.ts`): stacked cards are ordinary nodes positioned by the column  | Simpler, testable, no parent-relative coordinates.                                                                                                                                          |
+| Multipart uploads                                  | **Raw body** with the file's MIME type and `?name=`                                                  | SvelteKit rejects cross-site form posts; adapter-node assumes `https` without `ORIGIN`, so form posts from `http://` failed in production. All mutating calls are JSON for the same reason. |
+| —                                                  | `BODY_SIZE_LIMIT=30M` in `npm start`                                                                 | adapter-node's default 512K blocked image uploads.                                                                                                                                          |
+| Board cards copy/paste                             | **Skipped** with a notice                                                                            | A copy would share the sub-board and deleting either card would delete it. Deep-copying sub-boards is a v2 candidate.                                                                       |
+| `window.prompt/confirm`                            | Promise-based app dialogs (`stores/dialogs.svelte.ts`)                                               | Consistent look; editors keep their state while a dialog is open.                                                                                                                           |
+| HTML5 drag-and-drop for sidebar/outline reordering | **Pointer events**                                                                                   | Same UX, works the same everywhere, testable headlessly.                                                                                                                                    |
+| Playwright smoke tests                             | Not added (per interview); UI verified manually through a headless Brave/CDP script outside the repo | —                                                                                                                                                                                           |
+
+Test coverage: 62 unit tests (slug, factory, ids, storage, history, columns, export golden files for
+both modes, escaping, rich text, ordering, Mermaid, anchors, search).

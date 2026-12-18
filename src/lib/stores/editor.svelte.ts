@@ -17,6 +17,8 @@ class EditorUi {
 
 	/** Card id to select and centre after navigating to a board (set by search / outline). */
 	focusCardId = $state<string | null>(null);
+	/** Brief field to scroll to and highlight (set by search). */
+	focusFieldKey = $state<string | null>(null);
 
 	init() {
 		try {

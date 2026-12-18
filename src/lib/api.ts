@@ -1,5 +1,8 @@
 /** Typed browser client for the local API (src/routes/api). */
 import type { Board, BoardContent, Project, ProjectSummary, Viewport } from './model/types.ts';
+import type { SearchHit } from './server/search.ts';
+
+export type { SearchHit };
 
 export interface BoardSummary {
 	id: string;
@@ -78,6 +81,9 @@ export const api = {
 		request<Board>('POST', `${p(slug)}/boards`, { parentBoardId, title }),
 	deleteBoard: (slug: string, boardId: string) =>
 		request<{ deleted: string[] }>('DELETE', `${p(slug)}/boards/${encodeURIComponent(boardId)}`),
+
+	search: (slug: string, q: string) =>
+		request<SearchHit[]>('GET', `${p(slug)}/search?q=${encodeURIComponent(q)}`),
 
 	listAssets: (slug: string) => request<string[]>('GET', `${p(slug)}/assets`),
 	uploadAsset: async (slug: string, file: Blob, name = (file as File).name || 'file') => {

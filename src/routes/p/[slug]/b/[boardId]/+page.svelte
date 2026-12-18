@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { beforeNavigate } from '$app/navigation';
-	import { Eye, ListTree, PanelRight, Redo2, Share, Undo2 } from '@lucide/svelte';
+	import { CircleHelp, Eye, ListTree, PanelRight, Redo2, Share, Undo2 } from '@lucide/svelte';
+	import ShortcutsDialog from '#lib/components/layout/ShortcutsDialog.svelte';
 	import ExportDialog from '#lib/components/export/ExportDialog.svelte';
 	import BoardEditor from '#lib/components/canvas/BoardEditor.svelte';
 	import Breadcrumbs from '#lib/components/layout/Breadcrumbs.svelte';
@@ -92,6 +93,15 @@
 			<Share size={15} /> Export
 		</button>
 		<span class="sep"></span>
+		<button
+			class="btn ghost icon"
+			type="button"
+			title="Keyboard shortcuts (?)"
+			aria-label="Keyboard shortcuts"
+			onclick={() => (editorUi.shortcutsOpen = true)}
+		>
+			<CircleHelp size={17} />
+		</button>
 		<ThemeToggle />
 	</div>
 </header>
@@ -104,6 +114,7 @@
 {/if}
 
 <ExportDialog />
+<ShortcutsDialog />
 
 {#if openedId === data.board.id}
 	{#key data.board.id}

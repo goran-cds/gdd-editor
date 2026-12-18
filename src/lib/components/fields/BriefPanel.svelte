@@ -11,6 +11,7 @@
 		Swatch
 	} from '#lib/model/types.ts';
 	import { boardStore } from '#lib/stores/board.svelte.ts';
+	import { editorUi } from '#lib/stores/editor.svelte.ts';
 	import { projectStore as ps } from '#lib/stores/project.svelte.ts';
 	import RichText from '../cards/RichText.svelte';
 	import ChecklistEditor from '../editors/ChecklistEditor.svelte';
@@ -24,6 +25,21 @@
 	const defs = $derived(section ? fieldsFor(section.kind) : []);
 
 	let editingRich = $state<string | null>(null);
+	let flashKey = $state<string | null>(null);
+
+	// Scroll to a field requested by search and briefly highlight it.
+	$effect(() => {
+		const key = editorUi.focusFieldKey;
+		if (!key) return;
+		editorUi.focusFieldKey = null;
+		requestAnimationFrame(() => {
+			document
+				.getElementById(`field-${key}`)
+				?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+			flashKey = key;
+			setTimeout(() => (flashKey = null), 1600);
+		});
+	});
 
 	function value<T extends FieldType>(def: FieldDef & { type: T }): FieldValueOf<T> {
 		const v = boardStore.doc.fields[def.key];
@@ -52,7 +68,7 @@
 			</div>
 		{:else}
 			{#each defs as def (def.key)}
-				<div class="field">
+				<div class="field" id="field-{def.key}" class:flash={flashKey === def.key}>
 					<span class="label" id="f-{def.key}">{def.label}</span>
 					{#if def.hint}<p class="hint">{def.hint}</p>{/if}
 
@@ -144,6 +160,14 @@
 	.field {
 		padding: 12px 0;
 		border-bottom: 1px solid var(--border);
+	}
+	.field.flash {
+		animation: flash 1.6s ease-out;
+	}
+	@keyframes flash {
+		from {
+			background: var(--accent-soft);
+		}
 	}
 	.field:last-child {
 		border-bottom: 0;

@@ -444,6 +444,8 @@
 			editorUi.toggle('preview');
 		} else if (mod && key === 'e') {
 			editorUi.exportOpen = true;
+		} else if (e.key === '?') {
+			editorUi.shortcutsOpen = true;
 		} else if (e.shiftKey && e.code === 'Digit1') {
 			void flow.fitView({ padding: 0.15, duration: 200 });
 		} else return;
@@ -567,6 +569,16 @@
 		<Controls showLock={false} />
 		{#if boardStore.doc.cards.length}<MiniMap pannable zoomable />{/if}
 	</SvelteFlow>
+	{#if boardStore.doc.cards.length === 0}
+		<div class="empty-hint" aria-hidden="true">
+			<p><strong>This board is empty.</strong></p>
+			<p>
+				Double-click anywhere to write a note, drag a card from the left,<br />or drop images and
+				audio here.
+			</p>
+			<p class="small">Press <kbd>?</kbd> for shortcuts</p>
+		</div>
+	{/if}
 </div>
 
 {#if menu}
@@ -651,6 +663,33 @@
 		box-shadow: var(--shadow-md);
 		border-radius: var(--radius);
 		overflow: hidden;
+	}
+	.empty-hint {
+		position: absolute;
+		top: 42%;
+		left: 50%;
+		transform: translate(-50%, -50%);
+		color: var(--text-faint);
+		text-align: center;
+		pointer-events: none;
+		user-select: none;
+	}
+	.empty-hint p {
+		margin: 0 0 6px;
+	}
+	.empty-hint strong {
+		color: var(--text-muted);
+		font-size: 15px;
+	}
+	.empty-hint .small {
+		margin-top: 12px;
+		font-size: 12px;
+	}
+	.empty-hint kbd {
+		padding: 0 5px;
+		border: 1px solid var(--border-strong);
+		border-radius: 3px;
+		font-family: inherit;
 	}
 	.colors {
 		display: flex;

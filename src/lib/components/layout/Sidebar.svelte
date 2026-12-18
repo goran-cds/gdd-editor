@@ -11,12 +11,14 @@
 		LayoutGrid,
 		Pencil,
 		Plus,
+		Search,
 		Trash2
 	} from '@lucide/svelte';
 	import type { BoardSummary } from '#lib/api.ts';
 	import { SECTION_BLURBS } from '#lib/model/sections.ts';
 	import type { Section } from '#lib/model/types.ts';
 	import { dialogs } from '#lib/stores/dialogs.svelte.ts';
+	import { editorUi } from '#lib/stores/editor.svelte.ts';
 	import { projectStore as ps } from '#lib/stores/project.svelte.ts';
 	import PopupMenu from '../ui/PopupMenu.svelte';
 	import type { MenuItem } from '../ui/menu.ts';
@@ -292,6 +294,12 @@
 		{/if}
 	</div>
 
+	<button type="button" class="search" onclick={() => (editorUi.searchOpen = true)}>
+		<Search size={15} />
+		<span>Search</span>
+		<kbd>Ctrl K</kbd>
+	</button>
+
 	<nav aria-label="Sections">
 		<div class="group-label">Sections</div>
 		<ul bind:this={listEl}>
@@ -368,6 +376,32 @@
 	}
 	.project-name button:hover {
 		background: var(--surface-hover);
+	}
+	.search {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		height: 32px;
+		margin-bottom: 14px;
+		padding: 0 8px 0 10px;
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
+		background: var(--surface-2);
+		color: var(--text-muted);
+		cursor: pointer;
+	}
+	.search:hover {
+		border-color: var(--border-strong);
+		color: var(--text);
+	}
+	.search span {
+		flex: 1;
+		text-align: left;
+	}
+	.search kbd {
+		font-family: inherit;
+		font-size: 10.5px;
+		color: var(--text-faint);
 	}
 	.group-label {
 		padding: 0 8px 6px;
