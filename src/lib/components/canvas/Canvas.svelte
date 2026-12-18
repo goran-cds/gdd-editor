@@ -28,6 +28,7 @@
 	import { untrack } from 'svelte';
 	import { CARD_COLORS, CARD_TYPES } from '#lib/model/types.ts';
 	import { boardStore } from '#lib/stores/board.svelte.ts';
+	import { editorUi } from '#lib/stores/editor.svelte.ts';
 	import { theme } from '#lib/stores/theme.svelte.ts';
 	import PopupMenu from '../ui/PopupMenu.svelte';
 	import type { MenuItem } from '../ui/menu.ts';
@@ -261,6 +262,8 @@
 		} else if (!mod && !e.altKey && key === 'h') {
 			const p = insertionPoint();
 			void createCardCentered('heading', p.x, p.y);
+		} else if (mod && e.key === '\\') {
+			editorUi.toggle('briefOpen');
 		} else if (e.shiftKey && e.code === 'Digit1') {
 			void flow.fitView({ padding: 0.15, duration: 200 });
 		} else return;
@@ -343,7 +346,7 @@
 	>
 		<Background variant={BackgroundVariant.Dots} gap={24} size={1.6} />
 		<Controls showLock={false} />
-		<MiniMap pannable zoomable />
+		{#if boardStore.doc.cards.length}<MiniMap pannable zoomable />{/if}
 	</SvelteFlow>
 </div>
 

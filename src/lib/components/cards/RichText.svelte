@@ -23,11 +23,21 @@
 		placeholder?: string;
 		/** Show the formatting toolbar while editing. */
 		toolbar?: boolean;
+		/** Render the toolbar in the flow (panels) instead of floating above (cards). */
+		inlineToolbar?: boolean;
 		onchange: (doc: RichDoc) => void;
 		ondone?: () => void;
 	}
 
-	let { doc, editing, placeholder, toolbar = true, onchange, ondone }: Props = $props();
+	let {
+		doc,
+		editing,
+		placeholder,
+		toolbar = true,
+		inlineToolbar = false,
+		onchange,
+		ondone
+	}: Props = $props();
 
 	let el: HTMLDivElement | undefined = $state();
 	let editor: Editor | null = $state(null);
@@ -146,7 +156,7 @@
 
 <div class="rich-wrap">
 	{#if editing && toolbar && editor}
-		<div class="toolbar nodrag" role="toolbar" aria-label="Formatting">
+		<div class="toolbar nodrag" class:inline={inlineToolbar} role="toolbar" aria-label="Formatting">
 			{#each tools as t (t.title)}
 				<button
 					type="button"
@@ -197,6 +207,13 @@
 		border-radius: var(--radius);
 		box-shadow: var(--shadow-md);
 		white-space: nowrap;
+	}
+	.toolbar.inline {
+		position: static;
+		margin-bottom: 6px;
+		box-shadow: none;
+		flex-wrap: wrap;
+		width: fit-content;
 	}
 	.toolbar button {
 		display: grid;

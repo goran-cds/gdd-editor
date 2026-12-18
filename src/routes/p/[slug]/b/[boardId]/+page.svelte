@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { beforeNavigate } from '$app/navigation';
-	import { Redo2, Undo2 } from '@lucide/svelte';
+	import { PanelRight, Redo2, Undo2 } from '@lucide/svelte';
 	import BoardEditor from '#lib/components/canvas/BoardEditor.svelte';
 	import Breadcrumbs from '#lib/components/layout/Breadcrumbs.svelte';
 	import SaveIndicator from '#lib/components/layout/SaveIndicator.svelte';
@@ -63,6 +63,16 @@
 			<Redo2 size={17} />
 		</button>
 		<span class="sep"></span>
+		<button
+			class="btn ghost"
+			class:on={editorUi.briefOpen}
+			type="button"
+			title="Toggle brief panel (Ctrl+\)"
+			aria-pressed={editorUi.briefOpen}
+			onclick={() => editorUi.toggle('briefOpen')}
+		>
+			<PanelRight size={17} /> Brief
+		</button>
 		<ThemeToggle />
 	</div>
 </header>
@@ -96,6 +106,10 @@
 		display: flex;
 		align-items: center;
 		gap: 2px;
+	}
+	.btn.on {
+		background: var(--accent-soft);
+		color: var(--accent);
 	}
 	.sep {
 		width: 1px;
