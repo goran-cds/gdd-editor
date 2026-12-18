@@ -1,0 +1,467 @@
+{
+	"schemaVersion": 1,
+	"id": "mechanics",
+	"title": "Mechanics",
+	"sectionId": "mechanics",
+	"parentBoardId": null,
+	"revision": 1,
+	"viewport": {
+		"x": 0,
+		"y": 0,
+		"zoom": 1
+	},
+	"fields": {
+		"rules": {
+			"type": "longtext",
+			"doc": {
+				"type": "doc",
+				"content": [
+					{
+						"type": "paragraph",
+						"content": [
+							{
+								"type": "text",
+								"text": "The basic rules of play in plain language."
+							}
+						]
+					},
+					{
+						"type": "orderedList",
+						"attrs": {
+							"start": 1
+						},
+						"content": [
+							{
+								"type": "listItem",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "First rule"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "listItem",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Second rule"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "listItem",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Third rule"
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		},
+		"systems": {
+			"type": "list",
+			"items": [
+				"System A",
+				"System B",
+				"System C"
+			]
+		},
+		"win": {
+			"type": "list",
+			"items": [
+				"Reach the final goal",
+				"Complete all objectives"
+			]
+		},
+		"lose": {
+			"type": "list",
+			"items": [
+				"Run out of health",
+				"Run out of time"
+			]
+		},
+		"progression": {
+			"type": "longtext",
+			"doc": {
+				"type": "doc",
+				"content": [
+					{
+						"type": "paragraph",
+						"content": [
+							{
+								"type": "text",
+								"text": "How the player gets stronger and how resources flow in and out of the game."
+							}
+						]
+					}
+				]
+			}
+		}
+	},
+	"cards": [
+		{
+			"id": "c_ctj0owtcff",
+			"type": "heading",
+			"x": 0,
+			"y": 0,
+			"w": 360,
+			"h": 64,
+			"z": 25,
+			"color": "none",
+			"columnId": null,
+			"data": {
+				"text": "System design",
+				"level": 1
+			}
+		},
+		{
+			"id": "c_jr7egvmdvm",
+			"type": "column",
+			"x": 0,
+			"y": 90,
+			"w": 300,
+			"h": 402,
+			"z": 24,
+			"color": "purple",
+			"columnId": null,
+			"data": {
+				"title": "Core systems"
+			}
+		},
+		{
+			"id": "c_wyjq6spujl",
+			"type": "note",
+			"x": 0,
+			"y": 0,
+			"w": 260,
+			"h": 110,
+			"z": 26,
+			"color": "none",
+			"columnId": "c_jr7egvmdvm",
+			"data": {
+				"doc": {
+					"type": "doc",
+					"content": [
+						{
+							"type": "paragraph",
+							"content": [
+								{
+									"type": "text",
+									"text": "System A",
+									"marks": [
+										{
+											"type": "bold"
+										}
+									]
+								}
+							]
+						},
+						{
+							"type": "bulletList",
+							"content": [
+								{
+									"type": "listItem",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Purpose: what problem it solves"
+												}
+											]
+										}
+									]
+								},
+								{
+									"type": "listItem",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Player input: how it is used"
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			},
+			"columnIndex": 0
+		},
+		{
+			"id": "c_mj2fqwn6ml",
+			"type": "note",
+			"x": 0,
+			"y": 0,
+			"w": 260,
+			"h": 110,
+			"z": 27,
+			"color": "none",
+			"columnId": "c_jr7egvmdvm",
+			"data": {
+				"doc": {
+					"type": "doc",
+					"content": [
+						{
+							"type": "paragraph",
+							"content": [
+								{
+									"type": "text",
+									"text": "System B",
+									"marks": [
+										{
+											"type": "bold"
+										}
+									]
+								}
+							]
+						},
+						{
+							"type": "bulletList",
+							"content": [
+								{
+									"type": "listItem",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Purpose"
+												}
+											]
+										}
+									]
+								},
+								{
+									"type": "listItem",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Interacts with System A"
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			},
+			"columnIndex": 1
+		},
+		{
+			"id": "c_2g9q5n03ik",
+			"type": "note",
+			"x": 0,
+			"y": 0,
+			"w": 260,
+			"h": 110,
+			"z": 28,
+			"color": "none",
+			"columnId": "c_jr7egvmdvm",
+			"data": {
+				"doc": {
+					"type": "doc",
+					"content": [
+						{
+							"type": "paragraph",
+							"content": [
+								{
+									"type": "text",
+									"text": "System C",
+									"marks": [
+										{
+											"type": "bold"
+										}
+									]
+								}
+							]
+						},
+						{
+							"type": "bulletList",
+							"content": [
+								{
+									"type": "listItem",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Purpose"
+												}
+											]
+										}
+									]
+								},
+								{
+									"type": "listItem",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Optional, unlocked later"
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			},
+			"columnIndex": 2
+		},
+		{
+			"id": "c_7b1tye0jrh",
+			"type": "table",
+			"x": 360,
+			"y": 90,
+			"w": 460,
+			"h": 170,
+			"z": 29,
+			"color": "none",
+			"columnId": null,
+			"data": {
+				"title": "Rule summary",
+				"columns": [
+					"Rule",
+					"Description"
+				],
+				"rows": [
+					[
+						"Rule 1",
+						"A basic rule of the game."
+					],
+					[
+						"Rule 2",
+						"Another rule players must learn."
+					],
+					[
+						"Rule 3",
+						"An exception to the rules above."
+					]
+				]
+			}
+		},
+		{
+			"id": "c_o11cr7r3v7",
+			"type": "board",
+			"x": 360,
+			"y": 330,
+			"w": 200,
+			"h": 150,
+			"z": 30,
+			"color": "none",
+			"columnId": null,
+			"data": {
+				"boardId": "b_98zyrfslpp",
+				"title": "Example system (deep dive)"
+			}
+		},
+		{
+			"id": "c_p6fp0d4fae",
+			"type": "note",
+			"x": 600,
+			"y": 330,
+			"w": 220,
+			"h": 110,
+			"z": 31,
+			"color": "none",
+			"columnId": null,
+			"data": {
+				"doc": {
+					"type": "doc",
+					"content": [
+						{
+							"type": "paragraph",
+							"content": [
+								{
+									"type": "text",
+									"text": "Win & lose",
+									"marks": [
+										{
+											"type": "bold"
+										}
+									]
+								}
+							]
+						},
+						{
+							"type": "bulletList",
+							"content": [
+								{
+									"type": "listItem",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Win: reach the goal"
+												}
+											]
+										}
+									]
+								},
+								{
+									"type": "listItem",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Lose: run out of a key resource"
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			}
+		}
+	],
+	"edges": [],
+	"outline": {
+		"order": [],
+		"excluded": []
+	}
+}

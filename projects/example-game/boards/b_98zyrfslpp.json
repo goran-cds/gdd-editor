@@ -1,0 +1,241 @@
+{
+	"schemaVersion": 1,
+	"id": "b_98zyrfslpp",
+	"title": "Example system (deep dive)",
+	"sectionId": "mechanics",
+	"parentBoardId": "mechanics",
+	"revision": 1,
+	"viewport": {
+		"x": 0,
+		"y": 0,
+		"zoom": 1
+	},
+	"fields": {},
+	"cards": [
+		{
+			"id": "c_vuhj3sruoq",
+			"type": "heading",
+			"x": 0,
+			"y": 0,
+			"w": 360,
+			"h": 64,
+			"z": 21,
+			"color": "none",
+			"columnId": null,
+			"data": {
+				"text": "How the system works",
+				"level": 1
+			}
+		},
+		{
+			"id": "c_0kuck6afnc",
+			"type": "note",
+			"x": 0,
+			"y": 100,
+			"w": 220,
+			"h": 80,
+			"z": 18,
+			"color": "none",
+			"columnId": null,
+			"data": {
+				"doc": {
+					"type": "doc",
+					"content": [
+						{
+							"type": "paragraph",
+							"content": [
+								{
+									"type": "text",
+									"text": "Input",
+									"marks": [
+										{
+											"type": "bold"
+										}
+									]
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"content": [
+								{
+									"type": "text",
+									"text": "What the system receives."
+								}
+							]
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "c_mpwrwmk9gi",
+			"type": "note",
+			"x": 320,
+			"y": 100,
+			"w": 220,
+			"h": 80,
+			"z": 19,
+			"color": "none",
+			"columnId": null,
+			"data": {
+				"doc": {
+					"type": "doc",
+					"content": [
+						{
+							"type": "paragraph",
+							"content": [
+								{
+									"type": "text",
+									"text": "Process",
+									"marks": [
+										{
+											"type": "bold"
+										}
+									]
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"content": [
+								{
+									"type": "text",
+									"text": "What it does with it."
+								}
+							]
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "c_7x7apqlctb",
+			"type": "note",
+			"x": 640,
+			"y": 100,
+			"w": 220,
+			"h": 80,
+			"z": 20,
+			"color": "none",
+			"columnId": null,
+			"data": {
+				"doc": {
+					"type": "doc",
+					"content": [
+						{
+							"type": "paragraph",
+							"content": [
+								{
+									"type": "text",
+									"text": "Output",
+									"marks": [
+										{
+											"type": "bold"
+										}
+									]
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"content": [
+								{
+									"type": "text",
+									"text": "What it produces."
+								}
+							]
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "c_hgw0yddhmm",
+			"type": "table",
+			"x": 0,
+			"y": 240,
+			"w": 440,
+			"h": 170,
+			"z": 22,
+			"color": "none",
+			"columnId": null,
+			"data": {
+				"title": "Variables",
+				"columns": [
+					"Variable",
+					"Default",
+					"Range"
+				],
+				"rows": [
+					[
+						"Value A",
+						"10",
+						"0–100"
+					],
+					[
+						"Value B",
+						"1.0",
+						"0.5–2.0"
+					],
+					[
+						"Value C",
+						"Off",
+						"On / Off"
+					]
+				]
+			}
+		},
+		{
+			"id": "c_b8s952d3hm",
+			"type": "checklist",
+			"x": 480,
+			"y": 240,
+			"w": 260,
+			"h": 150,
+			"z": 23,
+			"color": "none",
+			"columnId": null,
+			"data": {
+				"title": "Edge cases",
+				"items": [
+					{
+						"id": "i_w5gv2bcc",
+						"text": "What happens at zero?",
+						"done": false
+					},
+					{
+						"id": "i_6ynhbtdy",
+						"text": "What happens at the maximum?",
+						"done": false
+					},
+					{
+						"id": "i_7zgxld72",
+						"text": "Can two effects stack?",
+						"done": false
+					}
+				]
+			}
+		}
+	],
+	"edges": [
+		{
+			"id": "e_3vupncvnk3",
+			"source": "c_0kuck6afnc",
+			"target": "c_mpwrwmk9gi",
+			"sourceHandle": "r",
+			"targetHandle": "l"
+		},
+		{
+			"id": "e_08u56bqbx2",
+			"source": "c_mpwrwmk9gi",
+			"target": "c_7x7apqlctb",
+			"sourceHandle": "r",
+			"targetHandle": "l"
+		}
+	],
+	"outline": {
+		"order": [],
+		"excluded": []
+	}
+}

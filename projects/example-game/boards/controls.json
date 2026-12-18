@@ -1,0 +1,307 @@
+{
+	"schemaVersion": 1,
+	"id": "controls",
+	"title": "Controls",
+	"sectionId": "controls",
+	"parentBoardId": null,
+	"revision": 1,
+	"viewport": {
+		"x": 0,
+		"y": 0,
+		"zoom": 1
+	},
+	"fields": {
+		"devices": {
+			"type": "tags",
+			"values": [
+				"Keyboard & mouse",
+				"Gamepad"
+			]
+		},
+		"controlMap": {
+			"type": "table",
+			"columns": [
+				"Action",
+				"Keyboard / Mouse",
+				"Gamepad",
+				"Touch"
+			],
+			"rows": [
+				[
+					"Move",
+					"WASD",
+					"Left stick",
+					"Virtual stick"
+				],
+				[
+					"Jump",
+					"Space",
+					"A",
+					"Tap"
+				],
+				[
+					"Interact",
+					"E",
+					"X",
+					"Tap object"
+				],
+				[
+					"Primary action",
+					"Left click",
+					"RT",
+					"Hold"
+				],
+				[
+					"Pause",
+					"Esc",
+					"Start",
+					"Pause button"
+				]
+			]
+		},
+		"accessibility": {
+			"type": "longtext",
+			"doc": {
+				"type": "doc",
+				"content": [
+					{
+						"type": "bulletList",
+						"content": [
+							{
+								"type": "listItem",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Full remapping"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "listItem",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Hold and toggle options"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "listItem",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Adjustable sensitivity"
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		}
+	},
+	"cards": [
+		{
+			"id": "c_4yji1tawaa",
+			"type": "heading",
+			"x": 0,
+			"y": 0,
+			"w": 360,
+			"h": 64,
+			"z": 32,
+			"color": "none",
+			"columnId": null,
+			"data": {
+				"text": "Layout & notes",
+				"level": 1
+			}
+		},
+		{
+			"id": "c_k3hlm3sg09",
+			"type": "image",
+			"x": 0,
+			"y": 90,
+			"w": 400,
+			"h": 225,
+			"z": 33,
+			"color": "none",
+			"columnId": null,
+			"data": {
+				"src": "assets/334c6c778cdb2914.svg",
+				"caption": "Controller layout",
+				"alt": "Controller layout placeholder"
+			}
+		},
+		{
+			"id": "c_245xvf23n0",
+			"type": "note",
+			"x": 440,
+			"y": 90,
+			"w": 300,
+			"h": 140,
+			"z": 34,
+			"color": "none",
+			"columnId": null,
+			"data": {
+				"doc": {
+					"type": "doc",
+					"content": [
+						{
+							"type": "paragraph",
+							"content": [
+								{
+									"type": "text",
+									"text": "Design notes",
+									"marks": [
+										{
+											"type": "bold"
+										}
+									]
+								}
+							]
+						},
+						{
+							"type": "bulletList",
+							"content": [
+								{
+									"type": "listItem",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Most-used actions on the easiest inputs"
+												}
+											]
+										}
+									]
+								},
+								{
+									"type": "listItem",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Same action, same button in every mode"
+												}
+											]
+										}
+									]
+								},
+								{
+									"type": "listItem",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Every action can be remapped"
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "c_e0pmxw5pa4",
+			"type": "table",
+			"x": 440,
+			"y": 260,
+			"w": 420,
+			"h": 170,
+			"z": 35,
+			"color": "none",
+			"columnId": null,
+			"data": {
+				"title": "Context actions",
+				"columns": [
+					"Context",
+					"Action",
+					"Input"
+				],
+				"rows": [
+					[
+						"Menu",
+						"Confirm",
+						"Enter / A"
+					],
+					[
+						"Menu",
+						"Back",
+						"Esc / B"
+					],
+					[
+						"Dialogue",
+						"Skip",
+						"Space / X"
+					]
+				]
+			}
+		},
+		{
+			"id": "c_yuk78p3cad",
+			"type": "checklist",
+			"x": 0,
+			"y": 360,
+			"w": 260,
+			"h": 150,
+			"z": 36,
+			"color": "none",
+			"columnId": null,
+			"data": {
+				"title": "Input checklist",
+				"items": [
+					{
+						"id": "i_iomyjuat",
+						"text": "Keyboard and mouse",
+						"done": true
+					},
+					{
+						"id": "i_zzn21yxa",
+						"text": "Gamepad",
+						"done": true
+					},
+					{
+						"id": "i_6ieb3242",
+						"text": "Remapping screen",
+						"done": false
+					},
+					{
+						"id": "i_7vmj7c7z",
+						"text": "Input prompts per device",
+						"done": false
+					}
+				]
+			}
+		}
+	],
+	"edges": [],
+	"outline": {
+		"order": [],
+		"excluded": []
+	}
+}

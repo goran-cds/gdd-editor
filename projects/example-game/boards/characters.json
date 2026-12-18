@@ -1,0 +1,352 @@
+{
+	"schemaVersion": 1,
+	"id": "characters",
+	"title": "Characters",
+	"sectionId": "characters",
+	"parentBoardId": null,
+	"revision": 1,
+	"viewport": {
+		"x": 0,
+		"y": 0,
+		"zoom": 1
+	},
+	"fields": {
+		"player": {
+			"type": "longtext",
+			"doc": {
+				"type": "doc",
+				"content": [
+					{
+						"type": "paragraph",
+						"content": [
+							{
+								"type": "text",
+								"text": "The character the player controls: abilities, personality and how they change during the game."
+							}
+						]
+					}
+				]
+			}
+		},
+		"npcs": {
+			"type": "table",
+			"columns": [
+				"Name",
+				"Role",
+				"Notes"
+			],
+			"rows": [
+				[
+					"NPC 1",
+					"Guide",
+					"Appears in the tutorial"
+				],
+				[
+					"NPC 2",
+					"Merchant",
+					"Found in every region"
+				]
+			]
+		},
+		"enemies": {
+			"type": "table",
+			"columns": [
+				"Name",
+				"Behaviour",
+				"Threat"
+			],
+			"rows": [
+				[
+					"Enemy type 1",
+					"Walks towards the player",
+					"Low"
+				],
+				[
+					"Enemy type 2",
+					"Attacks from a distance",
+					"Medium"
+				],
+				[
+					"Boss",
+					"Several attack phases",
+					"High"
+				]
+			]
+		}
+	},
+	"cards": [
+		{
+			"id": "c_xwrpike7hu",
+			"type": "heading",
+			"x": 0,
+			"y": 0,
+			"w": 360,
+			"h": 64,
+			"z": 58,
+			"color": "none",
+			"columnId": null,
+			"data": {
+				"text": "Cast",
+				"level": 1
+			}
+		},
+		{
+			"id": "c_w11ln2itn2",
+			"type": "board",
+			"x": 0,
+			"y": 90,
+			"w": 200,
+			"h": 150,
+			"z": 59,
+			"color": "none",
+			"columnId": null,
+			"data": {
+				"boardId": "b_fs57uc3mxz",
+				"title": "Player character sheet"
+			}
+		},
+		{
+			"id": "c_mp8z7iiyfy",
+			"type": "column",
+			"x": 260,
+			"y": 90,
+			"w": 300,
+			"h": 244,
+			"z": 56,
+			"color": "green",
+			"columnId": null,
+			"data": {
+				"title": "Supporting cast"
+			}
+		},
+		{
+			"id": "c_ryfbc3md8o",
+			"type": "note",
+			"x": 0,
+			"y": 0,
+			"w": 260,
+			"h": 90,
+			"z": 60,
+			"color": "none",
+			"columnId": "c_mp8z7iiyfy",
+			"data": {
+				"doc": {
+					"type": "doc",
+					"content": [
+						{
+							"type": "paragraph",
+							"content": [
+								{
+									"type": "text",
+									"text": "NPC 1",
+									"marks": [
+										{
+											"type": "bold"
+										}
+									]
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"content": [
+								{
+									"type": "text",
+									"text": "Role: guide. Helps the player learn the basics."
+								}
+							]
+						}
+					]
+				}
+			},
+			"columnIndex": 0
+		},
+		{
+			"id": "c_5h2bbadbut",
+			"type": "note",
+			"x": 0,
+			"y": 0,
+			"w": 260,
+			"h": 90,
+			"z": 61,
+			"color": "none",
+			"columnId": "c_mp8z7iiyfy",
+			"data": {
+				"doc": {
+					"type": "doc",
+					"content": [
+						{
+							"type": "paragraph",
+							"content": [
+								{
+									"type": "text",
+									"text": "NPC 2",
+									"marks": [
+										{
+											"type": "bold"
+										}
+									]
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"content": [
+								{
+									"type": "text",
+									"text": "Role: merchant. Trades rewards for upgrades."
+								}
+							]
+						}
+					]
+				}
+			},
+			"columnIndex": 1
+		},
+		{
+			"id": "c_1cdqxn3z82",
+			"type": "column",
+			"x": 600,
+			"y": 90,
+			"w": 300,
+			"h": 342,
+			"z": 57,
+			"color": "red",
+			"columnId": null,
+			"data": {
+				"title": "Enemy roster"
+			}
+		},
+		{
+			"id": "c_wdz7sutfpl",
+			"type": "note",
+			"x": 0,
+			"y": 0,
+			"w": 260,
+			"h": 90,
+			"z": 62,
+			"color": "none",
+			"columnId": "c_1cdqxn3z82",
+			"data": {
+				"doc": {
+					"type": "doc",
+					"content": [
+						{
+							"type": "paragraph",
+							"content": [
+								{
+									"type": "text",
+									"text": "Enemy type 1",
+									"marks": [
+										{
+											"type": "bold"
+										}
+									]
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"content": [
+								{
+									"type": "text",
+									"text": "Basic enemy. Teaches the core mechanic."
+								}
+							]
+						}
+					]
+				}
+			},
+			"columnIndex": 0
+		},
+		{
+			"id": "c_86g2aix4kb",
+			"type": "note",
+			"x": 0,
+			"y": 0,
+			"w": 260,
+			"h": 90,
+			"z": 63,
+			"color": "none",
+			"columnId": "c_1cdqxn3z82",
+			"data": {
+				"doc": {
+					"type": "doc",
+					"content": [
+						{
+							"type": "paragraph",
+							"content": [
+								{
+									"type": "text",
+									"text": "Enemy type 2",
+									"marks": [
+										{
+											"type": "bold"
+										}
+									]
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"content": [
+								{
+									"type": "text",
+									"text": "Ranged enemy. Forces the player to move."
+								}
+							]
+						}
+					]
+				}
+			},
+			"columnIndex": 1
+		},
+		{
+			"id": "c_zlatgzwpce",
+			"type": "note",
+			"x": 0,
+			"y": 0,
+			"w": 260,
+			"h": 90,
+			"z": 64,
+			"color": "none",
+			"columnId": "c_1cdqxn3z82",
+			"data": {
+				"doc": {
+					"type": "doc",
+					"content": [
+						{
+							"type": "paragraph",
+							"content": [
+								{
+									"type": "text",
+									"text": "Boss",
+									"marks": [
+										{
+											"type": "bold"
+										}
+									]
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"content": [
+								{
+									"type": "text",
+									"text": "Tests everything learned so far."
+								}
+							]
+						}
+					]
+				}
+			},
+			"columnIndex": 2
+		}
+	],
+	"edges": [],
+	"outline": {
+		"order": [],
+		"excluded": []
+	}
+}

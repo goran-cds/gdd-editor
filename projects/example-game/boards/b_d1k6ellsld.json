@@ -1,0 +1,129 @@
+{
+	"schemaVersion": 1,
+	"id": "b_d1k6ellsld",
+	"title": "Level 3 — Final area",
+	"sectionId": "world",
+	"parentBoardId": "world",
+	"revision": 1,
+	"viewport": {
+		"x": 0,
+		"y": 0,
+		"zoom": 1
+	},
+	"fields": {},
+	"cards": [
+		{
+			"id": "c_kqfvg2tyam",
+			"type": "note",
+			"x": 0,
+			"y": 90,
+			"w": 280,
+			"h": 90,
+			"z": 45,
+			"color": "none",
+			"columnId": null,
+			"data": {
+				"doc": {
+					"type": "doc",
+					"content": [
+						{
+							"type": "paragraph",
+							"content": [
+								{
+									"type": "text",
+									"text": "Goal",
+									"marks": [
+										{
+											"type": "bold"
+										}
+									]
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"content": [
+								{
+									"type": "text",
+									"text": "What the player must do to finish this level."
+								}
+							]
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "c_1qjks33wup",
+			"type": "checklist",
+			"x": 320,
+			"y": 90,
+			"w": 260,
+			"h": 150,
+			"z": 46,
+			"color": "none",
+			"columnId": null,
+			"data": {
+				"title": "Beats",
+				"items": [
+					{
+						"id": "i_9zc8fxa1",
+						"text": "Introduce the goal",
+						"done": true
+					},
+					{
+						"id": "i_3vjo7mb5",
+						"text": "Teach one new mechanic",
+						"done": false
+					},
+					{
+						"id": "i_d0gmgx7w",
+						"text": "End with a test",
+						"done": false
+					}
+				]
+			}
+		},
+		{
+			"id": "c_lba5l7y9gj",
+			"type": "table",
+			"x": 0,
+			"y": 280,
+			"w": 440,
+			"h": 170,
+			"z": 47,
+			"color": "none",
+			"columnId": null,
+			"data": {
+				"title": "Encounters",
+				"columns": [
+					"Area",
+					"Encounter",
+					"Difficulty"
+				],
+				"rows": [
+					[
+						"Start",
+						"Encounter A",
+						"Easy"
+					],
+					[
+						"Middle",
+						"Encounter B",
+						"Medium"
+					],
+					[
+						"End",
+						"Encounter C",
+						"Hard"
+					]
+				]
+			}
+		}
+	],
+	"edges": [],
+	"outline": {
+		"order": [],
+		"excluded": []
+	}
+}

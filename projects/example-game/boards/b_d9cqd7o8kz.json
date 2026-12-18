@@ -1,0 +1,129 @@
+{
+	"schemaVersion": 1,
+	"id": "b_d9cqd7o8kz",
+	"title": "Level 2 — First challenge",
+	"sectionId": "world",
+	"parentBoardId": "world",
+	"revision": 1,
+	"viewport": {
+		"x": 0,
+		"y": 0,
+		"zoom": 1
+	},
+	"fields": {},
+	"cards": [
+		{
+			"id": "c_gqj5tg01cp",
+			"type": "note",
+			"x": 0,
+			"y": 90,
+			"w": 280,
+			"h": 90,
+			"z": 41,
+			"color": "none",
+			"columnId": null,
+			"data": {
+				"doc": {
+					"type": "doc",
+					"content": [
+						{
+							"type": "paragraph",
+							"content": [
+								{
+									"type": "text",
+									"text": "Goal",
+									"marks": [
+										{
+											"type": "bold"
+										}
+									]
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"content": [
+								{
+									"type": "text",
+									"text": "What the player must do to finish this level."
+								}
+							]
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "c_mm4occaz1z",
+			"type": "checklist",
+			"x": 320,
+			"y": 90,
+			"w": 260,
+			"h": 150,
+			"z": 42,
+			"color": "none",
+			"columnId": null,
+			"data": {
+				"title": "Beats",
+				"items": [
+					{
+						"id": "i_cz5qdvxm",
+						"text": "Introduce the goal",
+						"done": true
+					},
+					{
+						"id": "i_tvq9pjx1",
+						"text": "Teach one new mechanic",
+						"done": false
+					},
+					{
+						"id": "i_zut762m3",
+						"text": "End with a test",
+						"done": false
+					}
+				]
+			}
+		},
+		{
+			"id": "c_mfkbu7mz8q",
+			"type": "table",
+			"x": 0,
+			"y": 280,
+			"w": 440,
+			"h": 170,
+			"z": 43,
+			"color": "none",
+			"columnId": null,
+			"data": {
+				"title": "Encounters",
+				"columns": [
+					"Area",
+					"Encounter",
+					"Difficulty"
+				],
+				"rows": [
+					[
+						"Start",
+						"Encounter A",
+						"Easy"
+					],
+					[
+						"Middle",
+						"Encounter B",
+						"Medium"
+					],
+					[
+						"End",
+						"Encounter C",
+						"Medium"
+					]
+				]
+			}
+		}
+	],
+	"edges": [],
+	"outline": {
+		"order": [],
+		"excluded": []
+	}
+}

@@ -1,0 +1,471 @@
+{
+	"schemaVersion": 1,
+	"id": "core-loop",
+	"title": "Core loop",
+	"sectionId": "core-loop",
+	"parentBoardId": null,
+	"revision": 1,
+	"viewport": {
+		"x": 0,
+		"y": 0,
+		"zoom": 1
+	},
+	"fields": {
+		"summary": {
+			"type": "text",
+			"value": "Action → Challenge → Reward → Progress"
+		},
+		"steps": {
+			"type": "list",
+			"items": [
+				"Action",
+				"Challenge",
+				"Reward",
+				"Progress"
+			]
+		},
+		"sessionLength": {
+			"type": "text",
+			"value": "15–30 minutes"
+		},
+		"motivation": {
+			"type": "longtext",
+			"doc": {
+				"type": "doc",
+				"content": [
+					{
+						"type": "paragraph",
+						"content": [
+							{
+								"type": "text",
+								"text": "Why players come back: mastery, discovery, collection or story."
+							}
+						]
+					},
+					{
+						"type": "bulletList",
+						"content": [
+							{
+								"type": "listItem",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Short-term: finish the current loop"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "listItem",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Long-term: unlock new options"
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		}
+	},
+	"cards": [
+		{
+			"id": "c_c0nrkijwwh",
+			"type": "heading",
+			"x": 0,
+			"y": 0,
+			"w": 360,
+			"h": 64,
+			"z": 14,
+			"color": "none",
+			"columnId": null,
+			"data": {
+				"text": "Loop breakdown",
+				"level": 1
+			}
+		},
+		{
+			"id": "c_0fpa9xt6tp",
+			"type": "note",
+			"x": 0,
+			"y": 100,
+			"w": 260,
+			"h": 90,
+			"z": 10,
+			"color": "blue",
+			"columnId": null,
+			"data": {
+				"doc": {
+					"type": "doc",
+					"content": [
+						{
+							"type": "paragraph",
+							"content": [
+								{
+									"type": "text",
+									"text": "1. Action",
+									"marks": [
+										{
+											"type": "bold"
+										}
+									]
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"content": [
+								{
+									"type": "text",
+									"text": "The main thing the player does."
+								}
+							]
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "c_uxkuxu3r94",
+			"type": "note",
+			"x": 440,
+			"y": 100,
+			"w": 260,
+			"h": 90,
+			"z": 11,
+			"color": "orange",
+			"columnId": null,
+			"data": {
+				"doc": {
+					"type": "doc",
+					"content": [
+						{
+							"type": "paragraph",
+							"content": [
+								{
+									"type": "text",
+									"text": "2. Challenge",
+									"marks": [
+										{
+											"type": "bold"
+										}
+									]
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"content": [
+								{
+									"type": "text",
+									"text": "What pushes back against the player."
+								}
+							]
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "c_ekuvnurqi0",
+			"type": "note",
+			"x": 440,
+			"y": 320,
+			"w": 260,
+			"h": 90,
+			"z": 12,
+			"color": "green",
+			"columnId": null,
+			"data": {
+				"doc": {
+					"type": "doc",
+					"content": [
+						{
+							"type": "paragraph",
+							"content": [
+								{
+									"type": "text",
+									"text": "3. Reward",
+									"marks": [
+										{
+											"type": "bold"
+										}
+									]
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"content": [
+								{
+									"type": "text",
+									"text": "What the player gets for succeeding."
+								}
+							]
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "c_1yzmgrzkl3",
+			"type": "note",
+			"x": 0,
+			"y": 320,
+			"w": 260,
+			"h": 90,
+			"z": 13,
+			"color": "purple",
+			"columnId": null,
+			"data": {
+				"doc": {
+					"type": "doc",
+					"content": [
+						{
+							"type": "paragraph",
+							"content": [
+								{
+									"type": "text",
+									"text": "4. Progress",
+									"marks": [
+										{
+											"type": "bold"
+										}
+									]
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"content": [
+								{
+									"type": "text",
+									"text": "How rewards make the next loop different."
+								}
+							]
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "c_v9bnuzl462",
+			"type": "note",
+			"x": 820,
+			"y": 100,
+			"w": 280,
+			"h": 120,
+			"z": 15,
+			"color": "none",
+			"columnId": null,
+			"data": {
+				"doc": {
+					"type": "doc",
+					"content": [
+						{
+							"type": "paragraph",
+							"content": [
+								{
+									"type": "text",
+									"text": "Secondary loop",
+									"marks": [
+										{
+											"type": "bold"
+										}
+									]
+								}
+							]
+						},
+						{
+							"type": "bulletList",
+							"content": [
+								{
+									"type": "listItem",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "A shorter loop inside the core loop"
+												}
+											]
+										}
+									]
+								},
+								{
+									"type": "listItem",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Adds variety between main actions"
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "c_1y64pnt21q",
+			"type": "note",
+			"x": 820,
+			"y": 260,
+			"w": 280,
+			"h": 120,
+			"z": 16,
+			"color": "none",
+			"columnId": null,
+			"data": {
+				"doc": {
+					"type": "doc",
+					"content": [
+						{
+							"type": "paragraph",
+							"content": [
+								{
+									"type": "text",
+									"text": "Meta loop",
+									"marks": [
+										{
+											"type": "bold"
+										}
+									]
+								}
+							]
+						},
+						{
+							"type": "bulletList",
+							"content": [
+								{
+									"type": "listItem",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Long-term goals across sessions"
+												}
+											]
+										}
+									]
+								},
+								{
+									"type": "listItem",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Unlocks, collections, story progress"
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "c_vsttvd0nmd",
+			"type": "checklist",
+			"x": 820,
+			"y": 420,
+			"w": 280,
+			"h": 150,
+			"z": 17,
+			"color": "none",
+			"columnId": null,
+			"data": {
+				"title": "Loop goals",
+				"items": [
+					{
+						"id": "i_txuuh5sm",
+						"text": "Loop is understandable in one minute",
+						"done": true
+					},
+					{
+						"id": "i_ooh4hobi",
+						"text": "Each step feeds the next",
+						"done": false
+					},
+					{
+						"id": "i_c9sxwcbp",
+						"text": "Loop stays fun after 10 hours",
+						"done": false
+					}
+				]
+			}
+		}
+	],
+	"edges": [
+		{
+			"id": "e_y9s8ffg3ah",
+			"source": "c_0fpa9xt6tp",
+			"target": "c_uxkuxu3r94",
+			"sourceHandle": "r",
+			"targetHandle": "l",
+			"label": "leads to"
+		},
+		{
+			"id": "e_6qubquqk02",
+			"source": "c_uxkuxu3r94",
+			"target": "c_ekuvnurqi0",
+			"sourceHandle": "b",
+			"targetHandle": "t",
+			"label": "overcome"
+		},
+		{
+			"id": "e_4e4t65prip",
+			"source": "c_ekuvnurqi0",
+			"target": "c_1yzmgrzkl3",
+			"sourceHandle": "l",
+			"targetHandle": "r",
+			"label": "spend on"
+		},
+		{
+			"id": "e_o2caibc6v8",
+			"source": "c_1yzmgrzkl3",
+			"target": "c_0fpa9xt6tp",
+			"sourceHandle": "t",
+			"targetHandle": "b",
+			"label": "unlocks"
+		}
+	],
+	"outline": {
+		"order": [
+			"c_c0nrkijwwh",
+			"c_0fpa9xt6tp",
+			"c_uxkuxu3r94",
+			"c_ekuvnurqi0",
+			"c_1yzmgrzkl3",
+			"c_v9bnuzl462",
+			"c_1y64pnt21q",
+			"c_vsttvd0nmd"
+		],
+		"excluded": []
+	}
+}

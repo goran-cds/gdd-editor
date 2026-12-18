@@ -1,0 +1,257 @@
+{
+	"schemaVersion": 1,
+	"id": "world",
+	"title": "World & levels",
+	"sectionId": "world",
+	"parentBoardId": null,
+	"revision": 1,
+	"viewport": {
+		"x": 0,
+		"y": 0,
+		"zoom": 1
+	},
+	"fields": {
+		"setting": {
+			"type": "longtext",
+			"doc": {
+				"type": "doc",
+				"content": [
+					{
+						"type": "paragraph",
+						"content": [
+							{
+								"type": "text",
+								"text": "Where and when the game takes place, and what makes the world interesting to explore."
+							}
+						]
+					}
+				]
+			}
+		},
+		"levels": {
+			"type": "table",
+			"columns": [
+				"Level",
+				"Goal",
+				"New mechanic",
+				"Difficulty"
+			],
+			"rows": [
+				[
+					"1. Tutorial",
+					"Learn the basics",
+					"Movement",
+					"Easy"
+				],
+				[
+					"2. First challenge",
+					"Use the core loop",
+					"System A",
+					"Medium"
+				],
+				[
+					"3. Final area",
+					"Master everything",
+					"System B",
+					"Hard"
+				]
+			]
+		},
+		"progression": {
+			"type": "longtext",
+			"doc": {
+				"type": "doc",
+				"content": [
+					{
+						"type": "paragraph",
+						"content": [
+							{
+								"type": "text",
+								"text": "Levels unlock in order. Optional areas open after the tutorial."
+							}
+						]
+					}
+				]
+			}
+		}
+	},
+	"cards": [
+		{
+			"id": "c_wfiqzup1wv",
+			"type": "heading",
+			"x": 0,
+			"y": 0,
+			"w": 360,
+			"h": 64,
+			"z": 49,
+			"color": "none",
+			"columnId": null,
+			"data": {
+				"text": "Map & regions",
+				"level": 1
+			}
+		},
+		{
+			"id": "c_6wnglngp71",
+			"type": "image",
+			"x": 0,
+			"y": 90,
+			"w": 420,
+			"h": 236,
+			"z": 50,
+			"color": "none",
+			"columnId": null,
+			"data": {
+				"src": "assets/9ffce27569db0f88.svg",
+				"caption": "World map",
+				"alt": "World map placeholder"
+			}
+		},
+		{
+			"id": "c_vkdikvtesf",
+			"type": "note",
+			"x": 460,
+			"y": 90,
+			"w": 280,
+			"h": 120,
+			"z": 51,
+			"color": "none",
+			"columnId": null,
+			"data": {
+				"doc": {
+					"type": "doc",
+					"content": [
+						{
+							"type": "paragraph",
+							"content": [
+								{
+									"type": "text",
+									"text": "Regions",
+									"marks": [
+										{
+											"type": "bold"
+										}
+									]
+								}
+							]
+						},
+						{
+							"type": "bulletList",
+							"content": [
+								{
+									"type": "listItem",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Region A — starting area"
+												}
+											]
+										}
+									]
+								},
+								{
+									"type": "listItem",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Region B — middle of the game"
+												}
+											]
+										}
+									]
+								},
+								{
+									"type": "listItem",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Region C — final area"
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "c_8eoni90f8l",
+			"type": "board",
+			"x": 0,
+			"y": 380,
+			"w": 200,
+			"h": 150,
+			"z": 40,
+			"color": "none",
+			"columnId": null,
+			"data": {
+				"boardId": "b_daz44b8u0n",
+				"title": "Level 1 — Tutorial"
+			}
+		},
+		{
+			"id": "c_gsof8bq0tl",
+			"type": "board",
+			"x": 260,
+			"y": 380,
+			"w": 200,
+			"h": 150,
+			"z": 44,
+			"color": "none",
+			"columnId": null,
+			"data": {
+				"boardId": "b_d9cqd7o8kz",
+				"title": "Level 2 — First challenge"
+			}
+		},
+		{
+			"id": "c_h0xdk9ddix",
+			"type": "board",
+			"x": 520,
+			"y": 380,
+			"w": 200,
+			"h": 150,
+			"z": 48,
+			"color": "none",
+			"columnId": null,
+			"data": {
+				"boardId": "b_d1k6ellsld",
+				"title": "Level 3 — Final area"
+			}
+		}
+	],
+	"edges": [
+		{
+			"id": "e_p25ni88uqa",
+			"source": "c_8eoni90f8l",
+			"target": "c_gsof8bq0tl",
+			"sourceHandle": "r",
+			"targetHandle": "l",
+			"label": "unlocks"
+		},
+		{
+			"id": "e_o61xk4h43l",
+			"source": "c_gsof8bq0tl",
+			"target": "c_h0xdk9ddix",
+			"sourceHandle": "r",
+			"targetHandle": "l",
+			"label": "unlocks"
+		}
+	],
+	"outline": {
+		"order": [],
+		"excluded": []
+	}
+}

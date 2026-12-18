@@ -1,0 +1,75 @@
+{
+	"schemaVersion": 1,
+	"id": "p_khdo4bqc63",
+	"slug": "example-game",
+	"name": "Example Game",
+	"createdAt": "2026-12-18T15:37:48.199Z",
+	"updatedAt": "2026-12-18T15:37:48.397Z",
+	"archived": false,
+	"cover": "assets/a03571d87fb33422.svg",
+	"sections": [
+		{
+			"id": "overview",
+			"title": "Overview",
+			"kind": "overview",
+			"icon": "compass",
+			"hidden": false
+		},
+		{
+			"id": "core-loop",
+			"title": "Core loop",
+			"kind": "core-loop",
+			"icon": "repeat",
+			"hidden": false
+		},
+		{
+			"id": "mechanics",
+			"title": "Mechanics",
+			"kind": "mechanics",
+			"icon": "cog",
+			"hidden": false
+		},
+		{
+			"id": "controls",
+			"title": "Controls",
+			"kind": "controls",
+			"icon": "gamepad-2",
+			"hidden": false
+		},
+		{
+			"id": "world",
+			"title": "World & levels",
+			"kind": "world",
+			"icon": "map",
+			"hidden": false
+		},
+		{
+			"id": "characters",
+			"title": "Characters",
+			"kind": "characters",
+			"icon": "users",
+			"hidden": false
+		},
+		{
+			"id": "art-audio",
+			"title": "Art & audio",
+			"kind": "art-audio",
+			"icon": "palette",
+			"hidden": false
+		},
+		{
+			"id": "ui",
+			"title": "UI",
+			"kind": "ui",
+			"icon": "layout-dashboard",
+			"hidden": false
+		},
+		{
+			"id": "scope",
+			"title": "Scope & plan",
+			"kind": "scope",
+			"icon": "list-checks",
+			"hidden": false
+		}
+	]
+}
