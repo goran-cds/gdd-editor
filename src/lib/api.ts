@@ -21,8 +21,10 @@ export class ApiError extends Error {
 
 async function request<T>(method: string, url: string, payload?: unknown): Promise<T> {
 	const init: RequestInit = { method };
-	if (payload !== undefined) {
-		init.body = JSON.stringify(payload);
+	// Every mutating request is JSON (DELETE gets an empty object). Browsers can't send these
+	// cross-site without a CORS preflight, and SvelteKit's form-CSRF check doesn't apply to them.
+	if (method !== 'GET') {
+		init.body = JSON.stringify(payload ?? {});
 		init.headers = { 'content-type': 'application/json' };
 	}
 	let res: Response;

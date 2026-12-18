@@ -5,6 +5,7 @@
  * schedules a save. Measurements (e.g. a note growing taller) use `silent()`: no undo step.
  */
 import { api, ApiError } from '../api.ts';
+import { insertionIndex, layoutColumns, placeInColumn } from '../model/columns.ts';
 import { cloneCard, createCard, nowIso } from '../model/factory.ts';
 import { newEdgeId } from '../model/ids.ts';
 import type {
@@ -21,6 +22,7 @@ import type {
 import { editorUi, type SaveStatus } from './editor.svelte.ts';
 import { History } from './history.ts';
 import { projectStore } from './project.svelte.ts';
+import { toasts } from './toasts.svelte.ts';
 
 const SAVE_DELAY = 800;
 const RETRY_DELAY = 5000;
@@ -46,6 +48,8 @@ class BoardStore {
 
 	/** Card currently in text-editing mode (only one at a time). */
 	editingId = $state<string | null>(null);
+	/** Column currently highlighted as a drop target while dragging. */
+	dropColumnId = $state<string | null>(null);
 	/** Ids to select once the canvas rebuilds its nodes (new / pasted cards). */
 	pendingSelection = $state<string[] | null>(null);
 
@@ -172,18 +176,53 @@ class BoardStore {
 		}, coalesceKey);
 	}
 
-	moveCards(positions: { id: string; x: number; y: number }[]) {
-		const moved = positions.filter((p) => {
-			const c = this.card(p.id);
-			return c && (Math.round(p.x) !== c.x || Math.round(p.y) !== c.y);
+	/** Column whose box contains the point (used for drag-and-drop into columns). */
+	columnAt(x: number, y: number, exclude?: string): string | null {
+		const layout = layoutColumns(this.doc.cards);
+		let best: { id: string; z: number } | null = null;
+		for (const c of this.doc.cards) {
+			if (c.type !== 'column' || c.id === exclude) continue;
+			const r = layout.get(c.id);
+			if (r && x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h && (!best || c.z > best.z))
+				best = { id: c.id, z: c.z };
+		}
+		return best?.id ?? null;
+	}
+
+	/**
+	 * Finish a drag: move free cards, and drop cards into / out of columns depending on where
+	 * their centre ended up.
+	 */
+	dropCards(drops: { id: string; x: number; y: number; w: number; h: number }[]) {
+		this.dropColumnId = null;
+		const movingColumns = new Set(
+			drops.filter((d) => this.card(d.id)?.type === 'column').map((d) => d.id)
+		);
+		const changed = drops.some((d) => {
+			const c = this.card(d.id);
+			return c && (Math.round(d.x) !== c.x || Math.round(d.y) !== c.y);
 		});
-		if (!moved.length) return;
-		this.change((d) => {
-			for (const p of moved) {
-				const c = d.cards.find((x) => x.id === p.id);
-				if (c) {
-					c.x = Math.round(p.x);
-					c.y = Math.round(p.y);
+		if (!changed) return;
+		this.change((doc) => {
+			for (const d of drops) {
+				const card = doc.cards.find((c) => c.id === d.id);
+				if (!card) continue;
+				// Children of a column that moves along with it stay in it.
+				if (card.columnId && movingColumns.has(card.columnId)) continue;
+				if (card.type === 'column') {
+					card.x = Math.round(d.x);
+					card.y = Math.round(d.y);
+					continue;
+				}
+				const cx = d.x + d.w / 2;
+				const cy = d.y + Math.min(d.h, 60) / 2;
+				const target = this.columnAt(cx, cy, card.id);
+				if (target) {
+					placeInColumn(doc.cards, card.id, target, insertionIndex(doc.cards, target, cy, card.id));
+				} else {
+					if (card.columnId) placeInColumn(doc.cards, card.id, null);
+					card.x = Math.round(d.x);
+					card.y = Math.round(d.y);
 				}
 			}
 		});
@@ -195,9 +234,16 @@ class BoardStore {
 		if (!set.size && !edgeSet.size) return;
 		if (this.editingId && set.has(this.editingId)) this.editingId = null;
 		this.change((d) => {
+			const layout = layoutColumns(d.cards);
 			d.cards = d.cards.filter((c) => !set.has(c.id));
-			// Free cards that were stacked in a removed column.
-			for (const c of d.cards) if (c.columnId && set.has(c.columnId)) c.columnId = null;
+			// Free cards that were stacked in a removed column, leaving them where they were shown.
+			for (const c of d.cards)
+				if (c.columnId && set.has(c.columnId)) {
+					const r = layout.get(c.id);
+					if (r) Object.assign(c, { x: Math.round(r.x), y: Math.round(r.y) });
+					c.columnId = null;
+					delete c.columnIndex;
+				}
 			d.edges = d.edges.filter(
 				(e) => !edgeSet.has(e.id) && !set.has(e.source) && !set.has(e.target)
 			);
@@ -232,9 +278,46 @@ class BoardStore {
 		return this.insert(data, 24, 24);
 	}
 
+	/* --------------------------------------------------------- sub-boards ---- */
+
+	/** Rename the sub-board behind a board card (its own file holds the title). */
+	async renameSubBoard(cardId: string, title: string) {
+		const card = this.card(cardId);
+		if (card?.type !== 'board' || !title.trim()) return;
+		const boardId = card.data.boardId;
+		this.updateData<typeof card>(cardId, { title: title.trim() });
+		const sub = await api.getBoard(this.slug, boardId);
+		await api.saveBoard(this.slug, boardId, sub.revision, {
+			title: title.trim(),
+			fields: sub.fields,
+			cards: sub.cards,
+			edges: sub.edges,
+			outline: sub.outline
+		});
+		projectStore.patchBoardSummary(boardId, { title: title.trim() });
+	}
+
+	/** Permanently delete the sub-boards behind these board cards (after the cards are removed). */
+	async deleteSubBoards(boardIds: string[]) {
+		for (const id of boardIds) {
+			try {
+				await api.deleteBoard(this.slug, id);
+			} catch (err) {
+				if (!(err instanceof ApiError && err.status === 404)) throw err;
+			}
+		}
+		await projectStore.refreshBoards();
+	}
+
 	/* ---------------------------------------------------------- clipboard ---- */
 
 	private extract(ids: string[]) {
+		// A board card owns its sub-board, so copies would share (and could delete) it.
+		const boards = ids.filter((id) => this.card(id)?.type === 'board');
+		if (boards.length) {
+			toasts.show("Board cards can't be copied or duplicated yet; they were skipped.");
+			ids = ids.filter((id) => !boards.includes(id));
+		}
 		const set = new Set(ids);
 		// Include cards stacked in selected columns.
 		for (const c of this.doc.cards) if (c.columnId && set.has(c.columnId)) set.add(c.id);

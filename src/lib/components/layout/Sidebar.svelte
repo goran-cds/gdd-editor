@@ -16,6 +16,7 @@
 	import type { BoardSummary } from '#lib/api.ts';
 	import { SECTION_BLURBS } from '#lib/model/sections.ts';
 	import type { Section } from '#lib/model/types.ts';
+	import { dialogs } from '#lib/stores/dialogs.svelte.ts';
 	import { projectStore as ps } from '#lib/stores/project.svelte.ts';
 	import PopupMenu from '../ui/PopupMenu.svelte';
 	import type { MenuItem } from '../ui/menu.ts';
@@ -106,12 +107,12 @@
 	}
 
 	async function deleteSection(s: Section) {
-		if (
-			!confirm(
-				`Delete the section “${s.title}” and everything on its boards? This can't be undone.`
-			)
-		)
-			return;
+		const ok = await dialogs.confirm(
+			'Delete section',
+			`Delete “${s.title}” and everything on its boards? This can't be undone.`,
+			{ confirmLabel: 'Delete', danger: true }
+		);
+		if (!ok) return;
 		const wasActive = activeSectionId === s.id;
 		await ps.deleteSection(s.id);
 		if (wasActive && ps.visibleSections[0])

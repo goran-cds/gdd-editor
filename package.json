@@ -18,7 +18,7 @@
 		"format": "prettier --write .",
 		"test:unit": "vitest",
 		"test": "npm run test:unit -- --run",
-		"start": "HOST=127.0.0.1 PORT=3000 node build"
+		"start": "HOST=127.0.0.1 PORT=3000 BODY_SIZE_LIMIT=30M node build"
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",

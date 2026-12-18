@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { NodeResizer, type NodeProps } from '@xyflow/svelte';
+	import { goto } from '$app/navigation';
+	import { Handle, NodeResizer, Position, type NodeProps } from '@xyflow/svelte';
 	import { boardStore } from '#lib/stores/board.svelte.ts';
 	import CardBody from '../cards/CardBody.svelte';
 	import { CARD_COLOR_VALUES, CARD_META } from './cardMeta.ts';
@@ -13,15 +14,28 @@
 
 	let height = $state(0);
 
+	// One connection handle per side; with ConnectionMode.Loose any handle can start or end an arrow.
+	const sides = [
+		{ id: 't', position: Position.Top },
+		{ id: 'r', position: Position.Right },
+		{ id: 'b', position: Position.Bottom },
+		{ id: 'l', position: Position.Left }
+	];
+
 	// Keep the stored height in sync with the rendered height of auto-height cards
 	// (used for reading-order export). Not an undoable change.
 	$effect(() => {
-		if (!card || !meta || meta.resize === 'both' || !height) return;
+		if (!card || !meta || meta.resize === 'both' || card.type === 'column' || !height) return;
 		const h = Math.round(height);
 		if (Math.abs(card.h - h) > 1) boardStore.silent(() => (card.h = h));
 	});
 
 	function startEditing(e: MouseEvent) {
+		if (card?.type === 'board') {
+			e.stopPropagation();
+			void goto(`/p/${boardStore.slug}/b/${card.data.boardId}`);
+			return;
+		}
 		if (!meta?.editable || editing) return;
 		e.stopPropagation();
 		boardStore.editingId = id;
@@ -30,7 +44,7 @@
 
 {#if card && meta}
 	<NodeResizer
-		isVisible={selected && !editing && meta.resize !== 'none'}
+		isVisible={selected && !editing && meta.resize !== 'none' && !card.columnId}
 		minWidth={meta.minW}
 		minHeight={meta.minH}
 		keepAspectRatio={card.type === 'image'}
@@ -48,7 +62,7 @@
 		class:selected
 		class:editing
 		class:dragging
-		class:fill={meta.resize === 'both'}
+		class:fill={meta.resize === 'both' || card.type === 'column'}
 		style:--tag={tag}
 		bind:clientHeight={height}
 		ondblclick={startEditing}
@@ -58,6 +72,9 @@
 		{#if tag}<div class="tag"></div>{/if}
 		<CardBody {card} {editing} ondone={() => (boardStore.editingId = null)} />
 	</div>
+	{#each sides as side (side.id)}
+		<Handle type="source" id={side.id} position={side.position} class="card-handle" />
+	{/each}
 {/if}
 
 <style>
@@ -117,6 +134,31 @@
 	.card.t-heading.editing {
 		border-color: var(--accent);
 		box-shadow: none;
+	}
+	.card.t-column {
+		background: var(--surface-2);
+	}
+	.card.t-board {
+		padding: 12px;
+	}
+	:global(.svelte-flow__node .card-handle) {
+		width: 10px;
+		height: 10px;
+		border: 2px solid var(--surface);
+		background: var(--accent);
+		opacity: 0;
+		transition: opacity 0.12s;
+	}
+	:global(.svelte-flow__node:hover .card-handle),
+	:global(.svelte-flow__node.selected .card-handle),
+	:global(.svelte-flow.connecting .card-handle) {
+		opacity: 1;
+	}
+	:global(.svelte-flow__node.in-column .card-handle) {
+		opacity: 0;
+	}
+	:global(.svelte-flow__node.in-column:hover .card-handle) {
+		opacity: 1;
 	}
 	.card.t-image {
 		padding: 0;

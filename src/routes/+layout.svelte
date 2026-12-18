@@ -3,6 +3,7 @@
 	import favicon from '#lib/assets/favicon.svg';
 	import { theme } from '#lib/stores/theme.svelte.ts';
 	import Toaster from '#lib/components/ui/Toaster.svelte';
+	import DialogHost from '#lib/components/ui/DialogHost.svelte';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
@@ -17,3 +18,4 @@
 
 {@render children()}
 <Toaster />
+<DialogHost />

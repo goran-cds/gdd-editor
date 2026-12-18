@@ -15,6 +15,7 @@
 	} from '@lucide/svelte';
 	import type { RichDoc } from '#lib/model/types.ts';
 	import { renderExtensions, richExtensions } from '#lib/rich/extensions.ts';
+	import { dialogs } from '#lib/stores/dialogs.svelte.ts';
 	import { focusWhenVisible } from '#lib/util/focus.ts';
 
 	interface Props {
@@ -64,6 +65,7 @@
 				onUpdate: ({ editor: e }) => onchange(e.getJSON() as RichDoc),
 				onTransaction: () => tick++,
 				onBlur: ({ event }) => {
+					if (askingLink) return;
 					// Keep editing when focus moves to our own toolbar.
 					const next = event.relatedTarget as Node | null;
 					if (next && el?.parentElement?.contains(next)) return;
@@ -86,12 +88,26 @@
 		return editor?.isActive(name, attrs) ?? false;
 	}
 
-	function setLink() {
+	/** True while our own link dialog is open, so the editor losing focus doesn't end editing. */
+	let askingLink = false;
+
+	async function setLink() {
 		if (!editor) return;
-		const prev = editor.getAttributes('link').href as string | undefined;
-		const url = prompt('Link URL (leave empty to remove)', prev ?? 'https://');
-		if (url === null) return;
-		const chain = editor.chain().focus().extendMarkRange('link');
+		const ed = editor;
+		const prev = ed.getAttributes('link').href as string | undefined;
+		askingLink = true;
+		const url = await dialogs.prompt('Link', {
+			value: prev ?? 'https://',
+			message: 'Leave empty to remove the link.',
+			confirmLabel: 'Apply'
+		});
+		askingLink = false;
+		if (ed.isDestroyed) return;
+		const chain = ed.chain().focus().extendMarkRange('link');
+		if (url === null) {
+			chain.run();
+			return;
+		}
 		if (url.trim() === '' || url.trim() === 'https://') chain.unsetLink().run();
 		else chain.setLink({ href: url.trim() }).run();
 	}

@@ -16,7 +16,12 @@
 		const target = el.querySelector<HTMLElement>(
 			'input:not([type=checkbox]):not([type=color]), textarea'
 		);
-		if (target) focusWhenVisible(target);
+		// Select existing text so typing replaces defaults like "Column".
+		if (target)
+			focusWhenVisible(target, () => {
+				target.focus();
+				if (target instanceof HTMLInputElement) target.select();
+			});
 	});
 
 	function onFocusOut() {

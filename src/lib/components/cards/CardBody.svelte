@@ -1,8 +1,9 @@
 <script lang="ts">
 	import type { Card } from '#lib/model/types.ts';
-	import { CARD_META } from '../canvas/cardMeta.ts';
 	import AudioBody from './AudioBody.svelte';
+	import BoardBody from './BoardBody.svelte';
 	import ChecklistBody from './ChecklistBody.svelte';
+	import ColumnBody from './ColumnBody.svelte';
 	import HeadingBody from './HeadingBody.svelte';
 	import ImageBody from './ImageBody.svelte';
 	import LinkBody from './LinkBody.svelte';
@@ -29,6 +30,8 @@
 	<ImageBody {card} {editing} {ondone} />
 {:else if card.type === 'audio'}
 	<AudioBody {card} {editing} {ondone} />
-{:else}
-	<div class="muted">{CARD_META[card.type].label}</div>
+{:else if card.type === 'column'}
+	<ColumnBody {card} {editing} {ondone} />
+{:else if card.type === 'board'}
+	<BoardBody {card} />
 {/if}
