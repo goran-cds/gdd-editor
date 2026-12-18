@@ -3,9 +3,15 @@ import { body, api } from '#lib/server/http.ts';
 import { storage } from '#lib/server/instance.ts';
 import type { RequestHandler } from './$types';
 
-/** Board summaries (id, title, parent, card count) for navigation/breadcrumbs. */
-export const GET: RequestHandler = ({ params }) =>
-	api(async () => json(await storage.listBoardSummaries(params.slug)));
+/** Board summaries (id, title, parent, card count); ?full=1 returns complete boards (export preview). */
+export const GET: RequestHandler = ({ params, url }) =>
+	api(async () =>
+		json(
+			url.searchParams.get('full')
+				? await storage.listBoards(params.slug)
+				: await storage.listBoardSummaries(params.slug)
+		)
+	);
 
 /** Create a sub-board: { parentBoardId, title }. */
 export const POST: RequestHandler = ({ params, request }) =>

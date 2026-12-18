@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { beforeNavigate } from '$app/navigation';
-	import { PanelRight, Redo2, Undo2 } from '@lucide/svelte';
+	import { Eye, ListTree, PanelRight, Redo2, Share, Undo2 } from '@lucide/svelte';
+	import ExportDialog from '#lib/components/export/ExportDialog.svelte';
 	import BoardEditor from '#lib/components/canvas/BoardEditor.svelte';
 	import Breadcrumbs from '#lib/components/layout/Breadcrumbs.svelte';
 	import SaveIndicator from '#lib/components/layout/SaveIndicator.svelte';
@@ -12,6 +13,12 @@
 	let { data }: PageProps = $props();
 
 	let openedId = $state<string | null>(null);
+
+	const panels = [
+		{ id: 'brief', label: 'Brief', icon: PanelRight, shortcut: 'Ctrl+\\' },
+		{ id: 'outline', label: 'Outline', icon: ListTree, shortcut: 'Ctrl+Shift+O' },
+		{ id: 'preview', label: 'Preview', icon: Eye, shortcut: 'Ctrl+Shift+P' }
+	] as const;
 
 	// Open the board in the store whenever the route's board changes (flushes the previous one).
 	$effect(() => {
@@ -63,16 +70,28 @@
 			<Redo2 size={17} />
 		</button>
 		<span class="sep"></span>
+		{#each panels as panel (panel.id)}
+			<button
+				class="btn ghost"
+				class:on={editorUi.rightPanel === panel.id}
+				type="button"
+				title="{panel.label} ({panel.shortcut})"
+				aria-pressed={editorUi.rightPanel === panel.id}
+				onclick={() => editorUi.toggle(panel.id)}
+			>
+				<panel.icon size={16} />
+				<span class="label">{panel.label}</span>
+			</button>
+		{/each}
 		<button
-			class="btn ghost"
-			class:on={editorUi.briefOpen}
+			class="btn primary export"
 			type="button"
-			title="Toggle brief panel (Ctrl+\)"
-			aria-pressed={editorUi.briefOpen}
-			onclick={() => editorUi.toggle('briefOpen')}
+			title="Export as Markdown (Ctrl+E)"
+			onclick={() => (editorUi.exportOpen = true)}
 		>
-			<PanelRight size={17} /> Brief
+			<Share size={15} /> Export
 		</button>
+		<span class="sep"></span>
 		<ThemeToggle />
 	</div>
 </header>
@@ -83,6 +102,8 @@
 		<button class="btn" type="button" onclick={() => location.reload()}>Reload</button>
 	</div>
 {/if}
+
+<ExportDialog />
 
 {#if openedId === data.board.id}
 	{#key data.board.id}
@@ -110,6 +131,15 @@
 	.btn.on {
 		background: var(--accent-soft);
 		color: var(--accent);
+	}
+	.export {
+		margin-left: 6px;
+		height: 30px;
+	}
+	@media (max-width: 1100px) {
+		.label {
+			display: none;
+		}
 	}
 	.sep {
 		width: 1px;

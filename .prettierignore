@@ -10,3 +10,6 @@ bun.lockb
 
 # User data (written by the app)
 /projects/
+
+# Golden Markdown files are compared byte-for-byte by tests
+/src/lib/export/__golden__/

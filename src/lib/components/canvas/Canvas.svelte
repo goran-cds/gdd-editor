@@ -437,7 +437,13 @@
 			const p = insertionPoint();
 			void createCardCentered('heading', p.x, p.y);
 		} else if (mod && e.key === '\\') {
-			editorUi.toggle('briefOpen');
+			editorUi.toggle('brief');
+		} else if (mod && e.shiftKey && key === 'o') {
+			editorUi.toggle('outline');
+		} else if (mod && e.shiftKey && key === 'p') {
+			editorUi.toggle('preview');
+		} else if (mod && key === 'e') {
+			editorUi.exportOpen = true;
 		} else if (e.shiftKey && e.code === 'Digit1') {
 			void flow.fitView({ padding: 0.15, duration: 200 });
 		} else return;
@@ -462,6 +468,22 @@
 		e.preventDefault();
 		void addFiles(files, insertionPoint());
 	}
+
+	// Select and centre a card requested by the outline panel or search.
+	$effect(() => {
+		const id = editorUi.focusCardId;
+		if (!id) return;
+		const n = nodes.find((x) => x.id === id);
+		if (!n) return;
+		editorUi.focusCardId = null;
+		select([id]);
+		const w = n.measured?.width ?? n.width ?? 200;
+		const h = n.measured?.height ?? n.height ?? 100;
+		void flow.setCenter(n.position.x + w / 2, n.position.y + h / 2, {
+			zoom: Math.max(flow.getZoom(), 0.8),
+			duration: 300
+		});
+	});
 
 	// Leaving a card's edit mode ends its undo "burst".
 	$effect(() => {

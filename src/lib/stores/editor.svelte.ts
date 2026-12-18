@@ -1,6 +1,7 @@
 /** UI state shared between the project shell (top bar) and the board editor. */
 
 export type SaveStatus = 'saved' | 'saving' | 'unsaved' | 'error' | 'conflict';
+export type RightPanel = 'brief' | 'outline' | 'preview';
 
 const PANELS_KEY = 'gdd-panels';
 
@@ -8,9 +9,8 @@ class EditorUi {
 	saveStatus = $state<SaveStatus>('saved');
 	saveError = $state<string | null>(null);
 
-	briefOpen = $state(true);
-	previewOpen = $state(false);
-	outlineOpen = $state(false);
+	/** Which tab of the right dock is open (null = dock closed). */
+	rightPanel = $state<RightPanel | null>('brief');
 	searchOpen = $state(false);
 	exportOpen = $state(false);
 	shortcutsOpen = $state(false);
@@ -20,29 +20,28 @@ class EditorUi {
 
 	init() {
 		try {
-			const saved = JSON.parse(localStorage.getItem(PANELS_KEY) ?? '{}') as Record<string, boolean>;
-			this.briefOpen = saved.briefOpen ?? true;
-			this.previewOpen = saved.previewOpen ?? false;
-			this.outlineOpen = saved.outlineOpen ?? false;
+			const saved = JSON.parse(localStorage.getItem(PANELS_KEY) ?? '{}') as {
+				rightPanel?: unknown;
+			};
+			if (
+				saved.rightPanel === null ||
+				['brief', 'outline', 'preview'].includes(saved.rightPanel as string)
+			)
+				this.rightPanel = saved.rightPanel as RightPanel | null;
 		} catch {
 			// ignore corrupt settings
 		}
 	}
 
-	persist() {
-		localStorage.setItem(
-			PANELS_KEY,
-			JSON.stringify({
-				briefOpen: this.briefOpen,
-				previewOpen: this.previewOpen,
-				outlineOpen: this.outlineOpen
-			})
-		);
+	/** Open `panel`, or close the dock if it is already showing it. */
+	toggle(panel: RightPanel) {
+		this.rightPanel = this.rightPanel === panel ? null : panel;
+		localStorage.setItem(PANELS_KEY, JSON.stringify({ rightPanel: this.rightPanel }));
 	}
 
-	toggle(panel: 'briefOpen' | 'previewOpen' | 'outlineOpen') {
-		this[panel] = !this[panel];
-		this.persist();
+	close() {
+		this.rightPanel = null;
+		localStorage.setItem(PANELS_KEY, JSON.stringify({ rightPanel: null }));
 	}
 }
 

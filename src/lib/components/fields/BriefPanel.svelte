@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { PanelRightClose } from '@lucide/svelte';
 	import { emptyField } from '#lib/model/factory.ts';
 	import { SECTION_BLURBS, fieldsFor } from '#lib/model/sections.ts';
 	import type {
@@ -12,7 +11,6 @@
 		Swatch
 	} from '#lib/model/types.ts';
 	import { boardStore } from '#lib/stores/board.svelte.ts';
-	import { editorUi } from '#lib/stores/editor.svelte.ts';
 	import { projectStore as ps } from '#lib/stores/project.svelte.ts';
 	import RichText from '../cards/RichText.svelte';
 	import ChecklistEditor from '../editors/ChecklistEditor.svelte';
@@ -37,22 +35,8 @@
 	}
 </script>
 
-<aside class="brief" aria-label="Section brief">
-	<header>
-		<div>
-			<h2>{isRoot ? 'Brief' : 'Board'}</h2>
-			{#if isRoot && section}<p class="muted">{SECTION_BLURBS[section.kind]}</p>{/if}
-		</div>
-		<button
-			type="button"
-			class="btn ghost icon"
-			title="Hide panel (Ctrl+\)"
-			aria-label="Hide brief panel"
-			onclick={() => editorUi.toggle('briefOpen')}
-		>
-			<PanelRightClose size={17} />
-		</button>
-	</header>
+<div class="brief">
+	{#if isRoot && section}<p class="blurb muted">{SECTION_BLURBS[section.kind]}</p>{/if}
 
 	<div class="fields">
 		{#if !isRoot}
@@ -138,32 +122,18 @@
 			{/each}
 		{/if}
 	</div>
-</aside>
+</div>
 
 <style>
 	.brief {
 		display: flex;
 		flex-direction: column;
-		width: 360px;
-		flex-shrink: 0;
-		background: var(--surface);
-		border-left: 1px solid var(--border);
+		flex: 1;
 		min-height: 0;
 	}
-	header {
-		display: flex;
-		align-items: flex-start;
-		justify-content: space-between;
-		gap: 8px;
-		padding: 14px 10px 10px 18px;
-		border-bottom: 1px solid var(--border);
-	}
-	h2 {
+	.blurb {
 		margin: 0;
-		font-size: 15px;
-	}
-	header p {
-		margin: 2px 0 0;
+		padding: 10px 18px 0;
 		font-size: 12px;
 	}
 	.fields {

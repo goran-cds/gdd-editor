@@ -57,6 +57,11 @@ export const api = {
 		request<Project>('POST', `${p(slug)}/duplicate`, name ? { name } : {}),
 
 	listBoards: (slug: string) => request<BoardSummary[]>('GET', `${p(slug)}/boards`),
+	listFullBoards: (slug: string) => request<Board[]>('GET', `${p(slug)}/boards?full=1`),
+	writeExport: (slug: string, mode: 'single' | 'multi') =>
+		request<{ dir: string; files: string[]; assets: number }>('POST', `${p(slug)}/export`, {
+			mode
+		}),
 	getBoard: (slug: string, boardId: string) =>
 		request<Board>('GET', `${p(slug)}/boards/${encodeURIComponent(boardId)}`),
 	saveBoard: (
@@ -96,6 +101,10 @@ export const api = {
 		return data as { src: string; kind: 'image' | 'audio' };
 	}
 };
+
+export function exportZipUrl(slug: string, mode: 'single' | 'multi') {
+	return `${p(slug)}/export.zip?mode=${mode}`;
+}
 
 /** URL for a stored asset path such as "assets/3fa9….png". */
 export function assetUrl(slug: string, src: string): string {
