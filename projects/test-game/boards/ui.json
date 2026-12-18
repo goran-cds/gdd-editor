@@ -4,7 +4,7 @@
 	"title": "UI",
 	"sectionId": "ui",
 	"parentBoardId": null,
-	"revision": 85,
+	"revision": 92,
 	"viewport": {
 		"x": 0,
 		"y": 0,
@@ -14,6 +14,14 @@
 		"menus": {
 			"type": "list",
 			"items": []
+		},
+		"principles": {
+			"type": "list",
+			"items": [
+				"test item",
+				"test item 2",
+				""
+			]
 		}
 	},
 	"cards": [
@@ -113,8 +121,8 @@
 		{
 			"id": "c_zq5ant1gt5",
 			"type": "heading",
-			"x": 586,
-			"y": 213,
+			"x": 592,
+			"y": 210,
 			"w": 360,
 			"h": 39,
 			"z": 5,
@@ -159,7 +167,12 @@
 	],
 	"edges": [],
 	"outline": {
-		"order": [],
+		"order": [
+			"c_c7m6jm3bzr",
+			"c_9yr7wf8cbb",
+			"c_zq5ant1gt5",
+			"c_pq23n2arb7"
+		],
 		"excluded": []
 	}
 }

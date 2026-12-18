@@ -49,8 +49,9 @@ your own (e.g. Narrative, Monetization).
 
 **Right panel** (top bar buttons):
 
-- **Brief**: the section's structured fields (pitch, genre, platforms, control map, palette,
-  milestones…). They come first in the export.
+- **Brief**: a short form of the questions each section should answer (pitch, genre, platforms,
+  control map, palette, milestones…). Answers open that section in the export, before the board's
+  cards; empty ones are left out. An orange dot on the Brief button means none are answered yet.
 - **Outline**: the order cards will appear in the export. It follows reading order (rows, top to
   bottom, left to right) until you drag items. The eye icon leaves a card out of the export.
 - **Preview**: the exported Markdown for this board or the whole GDD, rendered (with diagrams) or raw.

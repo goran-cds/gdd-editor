@@ -7,13 +7,22 @@
 	import Breadcrumbs from '#lib/components/layout/Breadcrumbs.svelte';
 	import SaveIndicator from '#lib/components/layout/SaveIndicator.svelte';
 	import ThemeToggle from '#lib/components/layout/ThemeToggle.svelte';
+	import { briefProgress } from '#lib/model/brief.ts';
 	import { boardStore } from '#lib/stores/board.svelte.ts';
+	import { projectStore } from '#lib/stores/project.svelte.ts';
 	import { editorUi } from '#lib/stores/editor.svelte.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 
 	let openedId = $state<string | null>(null);
+
+	// Only section boards have a Brief; flag it while none of its questions are answered.
+	const briefEmpty = $derived.by(() => {
+		if (data.board.id !== data.board.sectionId) return false;
+		const section = projectStore.section(data.board.sectionId);
+		return !!section && briefProgress(section.kind, boardStore.doc.fields).filled === 0;
+	});
 
 	const panels = [
 		{ id: 'brief', label: 'Brief', icon: PanelRight, shortcut: 'Ctrl+\\' },
@@ -76,11 +85,18 @@
 				class="btn ghost"
 				class:on={editorUi.rightPanel === panel.id}
 				type="button"
-				title="{panel.label} ({panel.shortcut})"
+				title={panel.id === 'brief' && briefEmpty
+					? `Brief: no answers yet for this section (${panel.shortcut})`
+					: `${panel.label} (${panel.shortcut})`}
 				aria-pressed={editorUi.rightPanel === panel.id}
 				onclick={() => editorUi.toggle(panel.id)}
 			>
-				<panel.icon size={16} />
+				<span class="icon-wrap">
+					<panel.icon size={16} />
+					{#if panel.id === 'brief' && briefEmpty}
+						<span class="dot" aria-label="No answers yet"></span>
+					{/if}
+				</span>
 				<span class="label">{panel.label}</span>
 			</button>
 		{/each}
@@ -142,6 +158,20 @@
 	.btn.on {
 		background: var(--accent-soft);
 		color: var(--accent);
+	}
+	.icon-wrap {
+		position: relative;
+		display: inline-flex;
+	}
+	.dot {
+		position: absolute;
+		top: -3px;
+		right: -4px;
+		width: 7px;
+		height: 7px;
+		border-radius: 50%;
+		background: var(--warning);
+		box-shadow: 0 0 0 2px var(--surface);
 	}
 	.export {
 		margin-left: 6px;

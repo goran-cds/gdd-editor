@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { Eye, EyeOff, GitFork, GripVertical, ListRestart, PanelRight } from '@lucide/svelte';
+	import { briefProgress } from '#lib/model/brief.ts';
 	import { columnChildren } from '#lib/model/columns.ts';
 	import type { Card } from '#lib/model/types.ts';
 	import { cardLabel } from '#lib/export/mermaid.ts';
@@ -14,6 +15,10 @@
 	/** All top-level cards in export order, excluded ones kept in place (greyed out). */
 	const items = $derived(exportOrder(boardStore.doc.cards, { order: outline.order, excluded: [] }));
 	const isRoot = $derived(boardStore.id === boardStore.sectionId);
+	const section = $derived(projectStore.section(boardStore.sectionId));
+	const progress = $derived(
+		section ? briefProgress(section.kind, boardStore.doc.fields) : { filled: 0, total: 0 }
+	);
 	const custom = $derived(outline.order.length > 0);
 	const title = (c: Card) => cardLabel(c, (id) => projectStore.board(id)?.title);
 
@@ -90,7 +95,18 @@
 
 	<ol class="list" bind:this={listEl}>
 		{#if isRoot}
-			<li class="fixed"><PanelRight size={14} /> Brief fields</li>
+			<li>
+				<button
+					type="button"
+					class="fixed brief"
+					title="Open the Brief. Its answers always come first in this section."
+					onclick={() => (editorUi.rightPanel = 'brief')}
+				>
+					<PanelRight size={14} />
+					<span>Brief</span>
+					<span class="count">{progress.filled} of {progress.total} answered</span>
+				</button>
+			</li>
 		{/if}
 		{#if boardStore.doc.edges.length}
 			<li class="fixed"><GitFork size={14} /> Arrows diagram</li>
@@ -215,6 +231,24 @@
 		padding: 0 8px 0 30px;
 		color: var(--text-faint);
 		font-size: 13px;
+	}
+	.fixed.brief {
+		width: 100%;
+		border: 0;
+		border-radius: var(--radius);
+		background: none;
+		color: var(--text-muted);
+		text-align: left;
+		cursor: pointer;
+	}
+	.fixed.brief:hover {
+		background: var(--surface-hover);
+		color: var(--text);
+	}
+	.fixed.brief .count {
+		margin-left: auto;
+		color: var(--text-faint);
+		font-size: 11.5px;
 	}
 	.row {
 		display: flex;

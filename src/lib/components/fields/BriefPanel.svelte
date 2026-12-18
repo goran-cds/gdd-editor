@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { briefProgress } from '#lib/model/brief.ts';
 	import { emptyField } from '#lib/model/factory.ts';
 	import { SECTION_BLURBS, fieldsFor } from '#lib/model/sections.ts';
 	import type {
@@ -22,6 +23,9 @@
 
 	const section = $derived(ps.section(boardStore.sectionId));
 	const isRoot = $derived(boardStore.id === boardStore.sectionId);
+	const progress = $derived(
+		section ? briefProgress(section.kind, boardStore.doc.fields) : { filled: 0, total: 0 }
+	);
 	const defs = $derived(section ? fieldsFor(section.kind) : []);
 
 	let editingRich = $state<string | null>(null);
@@ -52,7 +56,16 @@
 </script>
 
 <div class="brief">
-	{#if isRoot && section}<p class="blurb muted">{SECTION_BLURBS[section.kind]}</p>{/if}
+	{#if isRoot && section}
+		<div class="intro">
+			<p class="blurb">{SECTION_BLURBS[section.kind]}</p>
+			<p class="muted">
+				Your answers here open the {section.title} section of the exported GDD, before the cards on the
+				board. Empty fields are left out.
+			</p>
+			<p class="progress muted">{progress.filled} of {progress.total} answered</p>
+		</div>
+	{/if}
 
 	<div class="fields">
 		{#if !isRoot}
@@ -147,10 +160,20 @@
 		flex: 1;
 		min-height: 0;
 	}
-	.blurb {
-		margin: 0;
-		padding: 10px 18px 0;
-		font-size: 12px;
+	.intro {
+		padding: 12px 18px 10px;
+		border-bottom: 1px solid var(--border);
+		font-size: 12.5px;
+	}
+	.intro p {
+		margin: 0 0 4px;
+	}
+	.intro .blurb {
+		font-weight: 600;
+	}
+	.intro .progress {
+		margin: 6px 0 0;
+		font-size: 11.5px;
 	}
 	.fields {
 		flex: 1;
